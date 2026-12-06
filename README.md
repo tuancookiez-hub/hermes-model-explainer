@@ -45,13 +45,22 @@ the picker itself is untouched.
 |---|---|
 | ![Details](docs/screenshots/01-details.png) | ![Frontier and suites](docs/screenshots/02-frontier-and-suites.png) |
 | ![Sources](docs/screenshots/03-sources.png) | ![Compare](docs/screenshots/04-compare.png) |
+| ![Hover card in a chat](docs/screenshots/05-hover-card.png) | ![Pop-up in a chat](docs/screenshots/06-popup-in-chat.png) |
 
-Screenshots show the plugin page beside Hermes' sidebar in a test build, with a sample provider list and sample chats.
+Screenshots show the redesigned Desktop (Hermes v0.23.6, with the Ultramarine skin)
+in a test build of the real app components, with a sample provider list.
 
-In a chat, the **graph button beside the model pill** opens the same explainer as a
-pop-up: read up on a model, compare, press **Use this model**, and the pop-up closes
-with your chat switched. Or open the full page from the sidebar (**Models**) or ⌘K → **Model Explainer: Open** /
+In a chat, a **graph button in the composer, next to the model pill**, shows the
+chat's current model at a glance when you hover it: Hermes Index score, rank, cost
+per task, the plain-terms sentence and a meter per area. Click it and the same
+explainer opens as a pop-up: read up on a model, compare, press **Use this model**,
+and the pop-up closes with your chat switched. Or open the full page from the
+sidebar (**Models**) or ⌘K → **Model Explainer: Open** /
 **Explain current model**.
+
+It follows the Desktop's look: in the redesigned interface it uses the redesign's
+colours, card shapes and heading font, and in the classic interface the classic ones,
+so it fits any theme or skin.
 
 ## What it touches (disclosure)
 
