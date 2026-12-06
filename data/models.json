@@ -766,6 +766,42 @@
       }
     },
     {
+      "id": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "vendor": "DeepSeek",
+      "aliases": [
+        "deepseek-flash"
+      ],
+      "summary": {
+        "v": "The 17 October build of DeepSeek V4.1 Flash. The Hermes Index scored the earlier V4.1 Flash (12th, $0.259 per task); this build has not been scored yet.",
+        "src": "editorial"
+      },
+      "context_tokens": {
+        "v": 1048576,
+        "src": "models-dev-deepseek-2026-12-06"
+      },
+      "max_output_tokens": {
+        "v": 393216,
+        "src": "models-dev-deepseek-2026-12-06"
+      },
+      "price_input_per_mtok": {
+        "v": 0.15,
+        "src": "models-dev-deepseek-2026-12-06"
+      },
+      "price_output_per_mtok": {
+        "v": 0.6,
+        "src": "models-dev-deepseek-2026-12-06"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision"
+        ],
+        "src": "models-dev-deepseek-2026-12-06"
+      }
+    },
+    {
       "id": "qwen3-8-max",
       "name": "Qwen 3.8 Max",
       "vendor": "Alibaba",

@@ -101,8 +101,8 @@ Current sources:
 Not used: Artificial Analysis (its terms forbid republishing) and OpenRouter
 (its terms forbid scraping, and it lists resale prices).
 
-**Models not on the Hermes Index** but listed on models.dev by their maker (Gemini 4,
-GLM 5.4, Qwen4, MiniMax M4 and others; 47 models in all as of 2026-12-06) show their
+**Models not on the Hermes Index** but listed on models.dev by their maker (DeepSeek V4.1 Flash 1017, Gemini 4,
+GLM 5.4, Qwen4, MiniMax M4 and others; 48 models in all as of 2026-12-07) show their
 limits, price and abilities with no score, plain-terms rating or cost per task, and stay
 off the chart. **Models with no data at all** are listed like any other, with whatever
 Hermes itself reports, plus a button to suggest them.
