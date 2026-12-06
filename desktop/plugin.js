@@ -398,14 +398,15 @@ async function catalogRequest(method, params = {}) {
 
 // ---------------------------------------------------------------------------
 // Data updates. The bundled copy always works offline; a newer public copy replaces it
-// only after it passes the same rules CI applies, and it stays in plugin storage.
+// only after it passes the same rules CI applies and is dated strictly later (a same-day file
+// may be older than the copy this version ships with), and it stays in plugin storage.
 // ---------------------------------------------------------------------------
 
 function restoreData() {
   const saved = storageGet('data', null)
   const checkedAt = storageGet('dataCheckedAt', 0)
   const problem = storageGet('dataProblem', null)
-  if (saved && validateData(saved).length === 0 && saved.updated >= BUNDLED.updated) {
+  if (saved && validateData(saved).length === 0 && saved.updated > BUNDLED.updated) {
     useData(saved)
     $data.set({ ...$data.get(), origin: 'github', checkedAt, problem })
   } else {
@@ -434,7 +435,7 @@ async function checkData(force = false) {
     const next = JSON.parse(text)
     const errors = validateData(next)
     if (errors.length) throw new Error(`the file failed validation: ${errors[0]}`)
-    if (next.updated >= DATA.updated) {
+    if (next.updated > DATA.updated) {
       useData(next)
       storageSet('data', next)
       $data.set({ ...$data.get(), origin: 'github' })
