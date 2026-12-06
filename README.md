@@ -23,8 +23,9 @@ explains that model, and **Use this model** switches your chat to it:
   model says whether it is on the line and, if not, which model beats it. Click
   a dot to open that model.
 - **Context window, max input, max output**
-- **Price** per million tokens (reference host), plus the price Hermes reports
-  for the provider you picked, when Hermes has it
+- **Price** per million tokens: what you pay on the provider you picked, as Hermes
+  reports it (discounts and cached-input price included), with the list price beside it;
+  the list price alone when Hermes has no price for that provider
 - **Abilities** (reasoning, tool calls, vision, PDF, audio, video, fast mode)
 - **Your measured speed and spend**: average tokens per second and cost, taken
   from Hermes' own usage stream while you chat. Nothing is estimated.
@@ -70,7 +71,7 @@ so it fits any theme or skin.
 | | |
 |---|---|
 | Network | **One GET of [`data/models.json`](data/models.json) from `raw.githubusercontent.com`**, at most once a day and only when you open the page or the pop-up, plus the check button. It sends no cookies, no referrer and nothing about you or your models; GitHub sees your IP address, as with any download. Turn it off with **Check daily when this page opens**. The bundled copy keeps working offline. |
-| Reads | `model.options`, through Hermes' own picker component, and the focused session's model, profile and usage figures (`host.state.model`, `focusedSessionId`, `focusedSessionProfile`, `focusedUsage`). |
+| Reads | `model.options`, through Hermes' own picker component (and directly when you hover the composer button), including each provider's prices and your plan's usage allowance; the focused session's model, profile and usage figures (`host.state.model`, `focusedSessionId`, `focusedSessionProfile`, `focusedUsage`); and, only while the hover card is open, your Nous balance via the read-only `session.account_usage` (or `billing.state` outside a chat), at most once a minute. The balance is shown, never stored or sent anywhere. |
 | Writes | Your chat model, only when you press **Use this model**: it sends the same `config.set model` request as Hermes' own picker, scoped to the open chat (`--session`) so your default is left alone, and a guarded switch asks through Hermes' confirm dialog. Otherwise plugin storage only (`ctx.storage`, namespace `hermes.plugin.model-explainer.*`): your measured speed/spend per model (capped at 40 sessions × 200 models), the latest valid data file, when it was last checked, the daily-check switch, your compare list, and your ranking and chart filters. Stars, the Edit Models shortlist and collapsed sections are Hermes' own picker settings, so changing them here changes them in the composer too. |
 | Background work | One listener on the usage stream; storage is saved at most every 5 seconds while you chat. While the page is open, Hermes' picker re-reads prices the way it does in the composer (a few times over about 10 seconds, only while they are warming). Nothing else runs in the background. |
 | Costs | None from the plugin: it makes no model calls. A model you switch to is billed by its provider as usual. |

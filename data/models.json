@@ -122,6 +122,13 @@
       "retrieved": "2026-12-06",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"mistral\". Prices are that host's prices; other hosts can differ."
+    },
+    "models-dev-llmgateway-providers-2026-12-07": {
+      "title": "models.dev — LLM Gateway listing (maker-hosted rows)",
+      "url": "https://models.dev/api.json",
+      "retrieved": "2026-12-07",
+      "license": "MIT (sst/models.dev)",
+      "note": "Limits, modalities and $/Mtok from the rows for the maker's own API (anthropic/…, openai/…). The makers' own models.dev listings did not carry these models yet. Prices are that host's; other hosts can differ."
     }
   },
   "models": [
@@ -2027,6 +2034,107 @@
           "video"
         ],
         "src": "models-dev-stepfun-2026-12-06"
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "aliases": [],
+      "context_tokens": {
+        "v": 1000000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "max_output_tokens": {
+        "v": 128000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "price_input_per_mtok": {
+        "v": 8,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "price_output_per_mtok": {
+        "v": 40,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision",
+          "pdf"
+        ],
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      }
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT 6.2 Sol",
+      "vendor": "OpenAI",
+      "aliases": [],
+      "context_tokens": {
+        "v": 1050000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "max_input_tokens": {
+        "v": 922000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "max_output_tokens": {
+        "v": 128000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "price_input_per_mtok": {
+        "v": 2,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "price_output_per_mtok": {
+        "v": 10,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision",
+          "pdf"
+        ],
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      }
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "name": "GPT 6.2 Astra",
+      "vendor": "OpenAI",
+      "aliases": [],
+      "context_tokens": {
+        "v": 1050000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "max_input_tokens": {
+        "v": 922000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "max_output_tokens": {
+        "v": 128000,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "price_input_per_mtok": {
+        "v": 8,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "price_output_per_mtok": {
+        "v": 40,
+        "src": "models-dev-llmgateway-providers-2026-12-07"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision",
+          "pdf"
+        ],
+        "src": "models-dev-llmgateway-providers-2026-12-07"
       }
     }
   ]
