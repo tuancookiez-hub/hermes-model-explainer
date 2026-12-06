@@ -18,7 +18,8 @@ explains that model, and **Use this model** switches your chat to it:
 - A **score-against-cost frontier chart**: every indexed model plotted and named, with the
   Pareto line joining models that score higher than everything cheaper. Switch the
   score (Hermes Index or any one suite) and the cost (cost per task, input price,
-  output price, or a 3:1 blended token price) to see a different frontier. Each
+  output price, or a 3:1 blended token price) to see a different frontier, show only some makers, or turn on **Only my providers**
+  to see the frontier among models you can actually use. Each
   model says whether it is on the line and, if not, which model beats it. Click
   a dot to open that model.
 - **Context window, max input, max output**
@@ -28,7 +29,9 @@ explains that model, and **Use this model** switches your chat to it:
 - **Your measured speed and spend**: average tokens per second and cost, taken
   from Hermes' own usage stream while you chat. Nothing is estimated.
 - A **one-line explanation** for each model
-- A **ranking** of every scored model beside the picker; click one to open it
+- A **ranking** of every scored model beside the picker; click one to open it. Filter it
+  by model, maker or provider name, group it **by maker** under collapsible headings,
+  or keep only models your connected providers serve (**Mine**)
 - **Compare** up to four models side by side, with the strongest value in each row
   marked and all four highlighted on the frontier chart
 - A **performance-by-reasoning-effort chart**, shown only for models whose data
@@ -68,7 +71,7 @@ so it fits any theme or skin.
 |---|---|
 | Network | **One GET of [`data/models.json`](data/models.json) from `raw.githubusercontent.com`**, at most once a day and only when you open the page or the pop-up, plus the check button. It sends no cookies, no referrer and nothing about you or your models; GitHub sees your IP address, as with any download. Turn it off with **Check daily when this page opens**. The bundled copy keeps working offline. |
 | Reads | `model.options`, through Hermes' own picker component, and the focused session's model, profile and usage figures (`host.state.model`, `focusedSessionId`, `focusedSessionProfile`, `focusedUsage`). |
-| Writes | Your chat model, only when you press **Use this model**: it sends the same `config.set model` request as Hermes' own picker, scoped to the open chat (`--session`) so your default is left alone, and a guarded switch asks through Hermes' confirm dialog. Otherwise plugin storage only (`ctx.storage`, namespace `hermes.plugin.model-explainer.*`): your measured speed/spend per model (capped at 40 sessions × 200 models), the latest valid data file, when it was last checked, the daily-check switch and your compare list. Stars, the Edit Models shortlist and collapsed sections are Hermes' own picker settings, so changing them here changes them in the composer too. |
+| Writes | Your chat model, only when you press **Use this model**: it sends the same `config.set model` request as Hermes' own picker, scoped to the open chat (`--session`) so your default is left alone, and a guarded switch asks through Hermes' confirm dialog. Otherwise plugin storage only (`ctx.storage`, namespace `hermes.plugin.model-explainer.*`): your measured speed/spend per model (capped at 40 sessions × 200 models), the latest valid data file, when it was last checked, the daily-check switch, your compare list, and your ranking and chart filters. Stars, the Edit Models shortlist and collapsed sections are Hermes' own picker settings, so changing them here changes them in the composer too. |
 | Background work | One listener on the usage stream; storage is saved at most every 5 seconds while you chat. While the page is open, Hermes' picker re-reads prices the way it does in the composer (a few times over about 10 seconds, only while they are warming). Nothing else runs in the background. |
 | Costs | None from the plugin: it makes no model calls. A model you switch to is billed by its provider as usual. |
 | Credentials | None read or stored. |
@@ -98,8 +101,14 @@ Current sources:
 Not used: Artificial Analysis (its terms forbid republishing) and OpenRouter
 (its terms forbid scraping, and it lists resale prices).
 
-**Models without data** are listed like any other, with whatever Hermes itself
-reports, plus a button to suggest them.
+**Models not on the Hermes Index** but listed on models.dev by their maker (Gemini 4,
+GLM 5.4, Qwen4, MiniMax M4 and others; 47 models in all as of 2026-12-06) show their
+limits, price and abilities with no score, plain-terms rating or cost per task, and stay
+off the chart. **Models with no data at all** are listed like any other, with whatever
+Hermes itself reports, plus a button to suggest them.
+
+The picker column is Hermes' own model menu, so its provider sections collapse and its
+search matches provider names, as in the composer.
 
 ### Reporting a correction
 
