@@ -2615,7 +2615,15 @@ function QuickLook() {
       jsxs('div', {
         style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
         children: [
-          jsx('span', { style: { fontWeight: 600, fontSize: 13 }, children: entry?.name ?? (model || 'No model') }),
+          jsxs('div', {
+            style: { display: 'flex', flexDirection: 'column', gap: 1, minWidth: 0 },
+            children: [
+              jsx('span', { style: { fontWeight: 600, fontSize: 13 }, children: entry?.name ?? (model || 'No model') }),
+              row?.name
+                ? jsx('span', { style: { fontSize: 11, fontWeight: 400, opacity: 0.6, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, children: row.name })
+                : null
+            ]
+          }),
           jsx('span', { style: { fontSize: 10.5, opacity: 0.7 }, children: rank ? `#${rank} of ${RANKED.length} · HI ${entry.hermes_index.v.toFixed(1)}` : 'In this chat' })
         ]
       }),
