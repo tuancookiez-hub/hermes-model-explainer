@@ -2427,8 +2427,10 @@ function chatScope() {
 async function refreshOptions() {
   // Hermes answers usage from its cache and refreshes it in the background, so a reading with no
   // usage yet is retried on the next hover after a few seconds rather than a minute.
-  const fresh = $options.get().providers?.some(p => rowUsage(p)) ? READ_EVERY_MS : 5_000
-  if (Date.now() - optionsAt < fresh && $options.get().providers) return
+  // A model switch can change the provider, so a reading taken for another model is re-read.
+  const o = $options.get()
+  const fresh = o.providers?.some(p => rowUsage(p)) ? READ_EVERY_MS : 5_000
+  if (Date.now() - optionsAt < fresh && o.providers && o.model === host.state.model.get()) return
   optionsAt = Date.now()
   try {
     const res = await host.request('model.options', chatScope())
@@ -2478,8 +2480,21 @@ function resetsIn(ms) {
 }
 
 /** The chat's provider row: the one Hermes marks current, else the one serving the model. */
-function currentProviderRow(providers, model) {
-  return providers.find(p => p.is_current && (p.models ?? []).includes(model)) ?? providers.find(p => p.is_current) ?? providers.find(p => (p.models ?? []).includes(model)) ?? null
+function currentProviderRow(providers, model, slug) {
+  return (
+    (slug ? providers.find(p => p.slug === slug) : null) ??
+    providers.find(p => p.is_current && (p.models ?? []).includes(model)) ??
+    providers.find(p => p.is_current) ??
+    providers.find(p => (p.models ?? []).includes(model)) ??
+    null
+  )
+}
+
+/** The tightest usage the chat's provider reports, as a fraction used (0–1), or null. */
+function tightestUsed(row) {
+  const u = rowUsage(row)
+  const lefts = (u?.gauges ?? []).map(g => g.left).filter(l => typeof l === 'number')
+  return lefts.length ? 1 - Math.min(...lefts) : null
 }
 
 const isoMs = s => {
@@ -2524,9 +2539,9 @@ function rowUsage(row) {
   return windows.length ? { title: row.name, gauges: windows } : null
 }
 
-function UsageGauges({ providers, row, model }) {
-  // The chat's provider first, then any other provider that reports usage.
-  const rows = [row, ...providers.filter(p => p !== row)].filter(p => rowUsage(p)).slice(0, 3)
+function UsageGauges({ row, model }) {
+  // Only the provider this chat runs on: switch to Nous Portal and it shows the Nous plan.
+  const rows = rowUsage(row) ? [row] : []
   const mult = row?.usage_multipliers?.[model]
   const free = (row?.usage_free_models ?? []).includes(model)
   if (!rows.length && !mult && !free) return null
@@ -2594,11 +2609,11 @@ function QuickLook() {
   useEffect(() => {
     void refreshOptions()
     void refreshBalance()
-  }, [])
+  }, [model])
   const entry = lookup(model)
   const standings = entry ? AREAS.map(a => areaStanding(entry, a)).filter(Boolean) : []
   const rank = entry ? rankOf(entry) : null
-  const row = currentProviderRow(opts.providers ?? [], model)
+  const row = currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null)
   const live = livePrice(row, model)
   const cs = costStanding(entry)
   const line = (children, style, key) => jsx('div', { style, children }, key)
@@ -2655,8 +2670,8 @@ function QuickLook() {
             ])
           })
         : null,
-      (opts.providers ?? []).some(p => rowUsage(p)) || balance.text ? divider('d') : null,
-      jsx(UsageGauges, { providers: opts.providers ?? [], row, model }),
+      rowUsage(row) || balance.text ? divider('d') : null,
+      jsx(UsageGauges, { row, model }),
       balance.text
         ? jsxs('div', {
             style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
@@ -2664,6 +2679,46 @@ function QuickLook() {
           })
         : null,
       line('Click to compare and switch models', { fontSize: 10.5, opacity: 0.65, marginTop: 4 }, 'f')
+    ]
+  })
+}
+
+/**
+ * The graph icon with a ring around it that fills as the chat's provider nears its usage limit
+ * (its tightest window), like Claude Code's usage ring. No ring when the provider reports no usage.
+ * While the button is on screen the model list is re-read at most once a minute, and on a model switch.
+ */
+function UsageIcon() {
+  const model = useValue(host.state.model)
+  const opts = useValue($options)
+  useEffect(() => {
+    void refreshOptions()
+    const t = setInterval(() => void refreshOptions(), READ_EVERY_MS)
+    return () => clearInterval(t)
+  }, [model])
+  const row = currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null)
+  const used = tightestUsed(row)
+  const icon = jsx(Codicon, { name: 'graph', size: 16 })
+  if (used === null) return icon
+  const r = 11
+  const len = 2 * Math.PI * r
+  const tone = used >= 0.9 ? C.warn : used >= 0.75 ? 'color-mix(in oklab, ' + C.warn + ' 60%, ' + C.accent + ')' : C.accent
+  return jsxs('span', {
+    style: { position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26 },
+    'data-usage-used': Math.round(used * 100),
+    children: [
+      jsxs('svg', {
+        width: 26,
+        height: 26,
+        viewBox: '0 0 26 26',
+        'aria-hidden': true,
+        style: { position: 'absolute', inset: 0, transform: 'rotate(-90deg)' },
+        children: [
+          jsx('circle', { cx: 13, cy: 13, r, fill: 'none', stroke: 'currentColor', strokeOpacity: 0.18, strokeWidth: 2 }),
+          jsx('circle', { cx: 13, cy: 13, r, fill: 'none', stroke: tone, strokeWidth: 2, strokeLinecap: 'round', strokeDasharray: `${len * Math.max(0.02, used)} ${len}` })
+        ]
+      }),
+      jsx(Codicon, { name: 'graph', size: 14 })
     ]
   })
 }
@@ -2692,7 +2747,7 @@ function ComposerExplainButton() {
       className: typeof SDK.GHOST_ICON_BTN === 'string' ? SDK.GHOST_ICON_BTN : undefined,
       style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: 'none', border: 0, padding: 0 },
       onClick: show,
-      children: jsx(Codicon, { name: 'graph', size: 16 })
+      children: jsx(UsageIcon, {})
     })
   })
   if (!hasDialog) return button
