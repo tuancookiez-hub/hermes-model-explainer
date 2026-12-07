@@ -2425,7 +2425,10 @@ function chatScope() {
 }
 
 async function refreshOptions() {
-  if (Date.now() - optionsAt < READ_EVERY_MS && $options.get().providers) return
+  // Hermes answers usage from its cache and refreshes it in the background, so a reading with no
+  // usage yet is retried on the next hover after a few seconds rather than a minute.
+  const fresh = $options.get().providers?.some(p => rowUsage(p)) ? READ_EVERY_MS : 5_000
+  if (Date.now() - optionsAt < fresh && $options.get().providers) return
   optionsAt = Date.now()
   try {
     const res = await host.request('model.options', chatScope())
@@ -2479,39 +2482,102 @@ function currentProviderRow(providers, model) {
   return providers.find(p => p.is_current && (p.models ?? []).includes(model)) ?? providers.find(p => p.is_current) ?? providers.find(p => (p.models ?? []).includes(model)) ?? null
 }
 
-function UsageGauges({ row, model }) {
-  const usage = row?.plan_usage
-  const gauges = usage?.kind === 'usage_window' ? usage.gauges ?? [] : []
+const isoMs = s => {
+  const ms = typeof s === 'string' ? Date.parse(s) : NaN
+  return Number.isFinite(ms) ? ms : null
+}
+
+/** A provider's subscription windows (Claude, Codex and the like), as Hermes' picker chip reads them. */
+function liveWindows(windows) {
+  const now = Date.now()
+  return (windows ?? [])
+    .filter(w => Number.isFinite(w?.used_percent))
+    .map(w => ({ label: w.label, left: Math.max(0, Math.min(1, 1 - w.used_percent / 100)), resetMs: isoMs(w.resets_at) }))
+    .filter(w => w.resetMs === null || w.resetMs > now)
+}
+
+/**
+ * Every usage reading Hermes gives a provider row, in one shape: a Nous window plan's gauges
+ * (`plan_usage`), a single account's subscription windows (`usage.windows`, the chip beside a
+ * provider such as Claude in the picker), or one tightest window per account of a pool
+ * (`usage.accounts`). Null when the row carries none.
+ */
+function rowUsage(row) {
+  if (!row) return null
+  const plan = row.plan_usage
+  if (plan?.kind === 'usage_window' && plan.gauges?.length) {
+    return {
+      title: plan.plan || row.name,
+      gauges: plan.gauges.map(g => ({ label: g.title || GAUGE_WORDS[g.label] || g.label, left: Math.max(0, Math.min(1, g.left_fraction ?? 0)), resetMs: g.resets_at_ms ?? null }))
+    }
+  }
+  const accounts = row.usage?.accounts
+  if (accounts?.length) {
+    const gauges = accounts.map((a, i) => {
+      const tight = liveWindows(a.windows).sort((x, y) => x.left - y.left)[0]
+      const limited = a.state === 'limited'
+      return { label: a.label || `Account ${i + 1}`, left: limited ? 0 : tight?.left ?? null, resetMs: limited ? isoMs(a.resets_at) : tight?.resetMs ?? null, note: limited ? 'limited' : tight ? null : 'unknown' }
+    })
+    return { title: row.name, gauges }
+  }
+  const windows = liveWindows(row.usage?.windows)
+  return windows.length ? { title: row.name, gauges: windows } : null
+}
+
+function UsageGauges({ providers, row, model }) {
+  // The chat's provider first, then any other provider that reports usage.
+  const rows = [row, ...providers.filter(p => p !== row)].filter(p => rowUsage(p)).slice(0, 3)
   const mult = row?.usage_multipliers?.[model]
   const free = (row?.usage_free_models ?? []).includes(model)
-  if (!gauges.length && !mult && !free) return null
-  return jsxs('div', {
-    style: { display: 'flex', flexDirection: 'column', gap: 3 },
-    children: [
-      jsxs('div', {
-        style: { display: 'flex', justifyContent: 'space-between', fontSize: 10.5, opacity: 0.7, textTransform: 'uppercase', letterSpacing: 0.3 },
-        children: [jsx('span', { children: `Usage left${usage?.plan ? ` · ${usage.plan}` : ''}` }), free ? jsx('span', { children: 'this model is free' }) : mult ? jsx('span', { children: `this model uses ${mult}×` }) : null]
-      }),
-      ...gauges.map(g => {
-        const left = Math.max(0, Math.min(1, g.left_fraction ?? 0))
-        const when = resetsIn(g.resets_at_ms)
-        return jsxs(
-          'div',
-          {
-            style: { display: 'grid', gridTemplateColumns: '92px 1fr 64px', gap: 8, alignItems: 'center', fontSize: 11 },
-            children: [
-              jsx('span', { style: { opacity: 0.85 }, children: g.title || GAUGE_WORDS[g.label] || g.label }),
-              jsx('span', {
-                style: { height: 5, borderRadius: 3, background: 'color-mix(in oklab, currentColor 18%, transparent)', overflow: 'hidden' },
-                children: jsx('span', { style: { display: 'block', height: '100%', width: `${Math.round(left * 100)}%`, background: left < 0.15 ? C.warn : C.accent } })
-              }),
-              jsx('span', { style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums', opacity: 0.85 }, children: `${Math.round(left * 100)}%${when ? ` · ${when}` : ''}` })
-            ]
-          },
-          g.label
-        )
-      })
-    ]
+  if (!rows.length && !mult && !free) return null
+  const head = (text, aside, key) =>
+    jsxs(
+      'div',
+      {
+        style: { display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 10.5, opacity: 0.7, textTransform: 'uppercase', letterSpacing: 0.3 },
+        children: [jsx('span', { children: text }), aside ? jsx('span', { children: aside }) : null]
+      },
+      key
+    )
+  const aside = free ? 'this model is free' : mult ? `this model uses ${mult}×` : null
+  if (!rows.length) return head('Usage left', aside, 'h')
+  return jsx('div', {
+    style: { display: 'flex', flexDirection: 'column', gap: 6 },
+    children: rows.map((p, i) => {
+      const u = rowUsage(p)
+      return jsxs(
+        'div',
+        {
+          style: { display: 'flex', flexDirection: 'column', gap: 3 },
+          children: [
+            head(`Usage left · ${u.title}`, i === 0 && p === row ? aside : null, 'h'),
+            ...u.gauges.map((g, k) => {
+              const pct = g.left === null ? null : Math.round(g.left * 100)
+              const when = resetsIn(g.resetMs)
+              return jsxs(
+                'div',
+                {
+                  style: { display: 'grid', gridTemplateColumns: '92px 1fr 72px', gap: 8, alignItems: 'center', fontSize: 11 },
+                  children: [
+                    jsx('span', { style: { opacity: 0.85, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, children: g.label }),
+                    jsx('span', {
+                      style: { height: 5, borderRadius: 3, background: 'color-mix(in oklab, currentColor 18%, transparent)', overflow: 'hidden' },
+                      children: jsx('span', { style: { display: 'block', height: '100%', width: `${pct ?? 0}%`, background: (g.left ?? 0) < 0.15 ? C.warn : C.accent } })
+                    }),
+                    jsx('span', {
+                      style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums', opacity: 0.85 },
+                      children: g.note === 'unknown' ? 'unknown' : `${g.note === 'limited' ? 'out' : `${pct}%`}${when ? ` · ${when}` : ''}`
+                    })
+                  ]
+                },
+                k
+              )
+            })
+          ]
+        },
+        p.slug ?? p.name ?? i
+      )
+    })
   })
 }
 
@@ -2581,8 +2647,8 @@ function QuickLook() {
             ])
           })
         : null,
-      row?.plan_usage || balance.text ? divider('d') : null,
-      jsx(UsageGauges, { row, model }),
+      (opts.providers ?? []).some(p => rowUsage(p)) || balance.text ? divider('d') : null,
+      jsx(UsageGauges, { providers: opts.providers ?? [], row, model }),
       balance.text
         ? jsxs('div', {
             style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
