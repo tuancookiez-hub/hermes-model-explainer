@@ -14,7 +14,9 @@ explains that model, and **Use this model** switches your chat to it:
   the same in sentences: which model is better at what, and which is cheapest.
 - **Hermes Index** score and rank, with the per-suite breakdown (Hermes Bench,
   TerminalBench 4, TerminalBench Science, SkillsBench)
-- **Cost per task** on the Hermes Index
+- **Cost per task** on the Hermes Index, with its place among scored models in bold
+  ("the 14th cheapest of 18"); click it for every scored model cheapest first, with what
+  you pay for each on your providers
 - A **score-against-cost frontier chart**: every indexed model plotted and named, with the
   Pareto line joining models that score higher than everything cheaper. Switch the
   score (Hermes Index or any one suite) and the cost (cost per task, input price,
@@ -32,7 +34,8 @@ explains that model, and **Use this model** switches your chat to it:
 - A **one-line explanation** for each model
 - A **ranking** of every scored model beside the picker; click one to open it. Filter it
   by model, maker or provider name, group it **by maker** under collapsible headings,
-  or keep only models your connected providers serve (**Mine**)
+  keep only models your connected providers serve (**Mine**), or sort it **By cost**,
+  cheapest per task first
 - **Compare** up to four models side by side, with the strongest value in each row
   marked and all four highlighted on the frontier chart
 - A **performance-by-reasoning-effort chart**, shown only for models whose data

@@ -798,26 +798,10 @@ function costStanding(entry) {
   return { word, place, of: all.length, cost: c }
 }
 
+const cheapestScored = () => PLOTTED.reduce((a, b) => (b.cost_per_task_usd.v < a.cost_per_task_usd.v ? b : a))
+
 const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
 
-/** One plain sentence on cost: per task on the index, then what this provider charges per token. */
-function costSentence(entry, providerRow, modelId) {
-  const parts = []
-  const cs = costStanding(entry)
-  if (cs) parts.push(`${cs.word}: ${fmtUsd(cs.cost)} per task on the Hermes Index, the ${cs.place === 1 ? 'cheapest' : `${ordinal(cs.place)} cheapest`} of ${cs.of}.`)
-  const live = livePrice(providerRow, modelId)
-  if (live) {
-    const notes = livePriceNotes(live).filter(n => !n.startsWith('cached'))
-    parts.push(
-      live.free
-        ? `Free on ${providerRow.name}.`
-        : `On ${providerRow.name} you pay ${live.input} in and ${live.output} out per million tokens${notes.length ? ` (${notes[0]})` : ''}.`
-    )
-  } else if (typeof entry?.price_input_per_mtok?.v === 'number') {
-    parts.push(`List price ${fmtPrice(entry.price_input_per_mtok.v)} in and ${fmtPrice(entry.price_output_per_mtok?.v)} out per million tokens; your provider may differ.`)
-  }
-  return parts.join(' ')
-}
 
 // Chart axes. Every choice reads values already in the data file, so each stays sourced.
 const CHART_Y = [
@@ -851,6 +835,7 @@ const $makers = atom([])
 const $onlyMine = atom(false)
 const $rankGroup = atom(false)
 const $rankCollapsed = atom([])
+const $rankSort = atom('score')
 
 function setFilter(store, key, value) {
   store.set(value)
@@ -1238,11 +1223,124 @@ function LevelMeter({ bars }) {
   })
 }
 
+/** What a provider charges per token, as one sentence; the list price when Hermes has none. */
+function priceSentence(entry, providerRow, modelId) {
+  const live = livePrice(providerRow, modelId)
+  if (live) {
+    const notes = livePriceNotes(live).filter(n => !n.startsWith('cached'))
+    return live.free
+      ? `Free on ${providerRow.name}.`
+      : `On ${providerRow.name} you pay ${live.input} in and ${live.output} out per million tokens${notes.length ? ` (${notes[0]})` : ''}.`
+  }
+  if (typeof entry?.price_input_per_mtok?.v === 'number')
+    return `List price ${fmtPrice(entry.price_input_per_mtok.v)} in and ${fmtPrice(entry.price_output_per_mtok?.v)} out per million tokens; your provider may differ.`
+  return ''
+}
+
+/** "the 14th cheapest of 18" in words, with the place in bold. */
+function cheapestWords(cs) {
+  return cs.place === 1 ? 'the cheapest' : `the ${ordinal(cs.place)} cheapest`
+}
+
+/** Every scored model, cheapest per task first, with what you pay where Hermes knows it. */
+function CheapestList({ current, onPick, close }) {
+  const opts = useValue($options)
+  const providers = opts.providers ?? []
+  const byCost = [...PLOTTED].sort((a, b) => a.cost_per_task_usd.v - b.cost_per_task_usd.v)
+  const pay = m => {
+    for (const p of providers) {
+      const id = (p.models ?? []).find(x => lookup(x) === m)
+      const live = id ? livePrice(p, id) : null
+      if (live) return livePriceValue(live)
+    }
+    return null
+  }
+  return jsxs('div', {
+    style: { display: 'flex', flexDirection: 'column', gap: 2, minWidth: 330 },
+    children: [
+      jsxs('div', {
+        style: { display: 'grid', gridTemplateColumns: '22px 1fr 64px 92px', gap: 8, fontSize: 10.5, color: C.text3, padding: '2px 6px 4px', textTransform: 'uppercase', letterSpacing: 0.3 },
+        children: [jsx('span', { children: '#' }), jsx('span', { children: 'Cheapest per task' }), jsx('span', { style: { textAlign: 'right' }, children: 'Task' }), jsx('span', { style: { textAlign: 'right' }, children: 'You pay /Mtok' })]
+      }),
+      ...byCost.map((m, i) => {
+        const me = m === current
+        return jsxs(
+          'button',
+          {
+            type: 'button',
+            onClick: () => {
+              close?.()
+              onPick?.(m)
+            },
+            style: {
+              display: 'grid',
+              gridTemplateColumns: '22px 1fr 64px 92px',
+              gap: 8,
+              alignItems: 'baseline',
+              padding: '3px 6px',
+              border: 0,
+              borderRadius: R.chip,
+              cursor: onPick ? 'pointer' : 'default',
+              textAlign: 'left',
+              fontSize: 12,
+              background: me ? C.accentSoft : 'transparent',
+              color: me ? C.text : C.text2,
+              fontWeight: me ? 650 : 400
+            },
+            children: [
+              jsx('span', { style: { color: C.text3, fontVariantNumeric: 'tabular-nums' }, children: i + 1 }),
+              jsx('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, children: m.name }),
+              jsx('span', { style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums' }, children: fmtUsd(m.cost_per_task_usd.v) }),
+              jsx('span', { style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: C.text3 }, children: pay(m) ?? '—' })
+            ]
+          },
+          m.id
+        )
+      }),
+      jsx('div', { style: { ...S.cardSub, padding: '6px 6px 0' }, children: 'Cost per task is the Hermes Index mean. You pay is your provider price as Hermes reports it.' })
+    ]
+  })
+}
+
+/** The bold "14th cheapest" that opens the cheapest-first list. */
+function CheapestLink({ cs, entry, onPick }) {
+  const [open, setOpen] = useState(false)
+  const label = cheapestWords(cs)
+  const trigger = jsx('button', {
+    type: 'button',
+    title: 'See every scored model, cheapest first',
+    style: { background: 'none', border: 0, padding: 0, font: 'inherit', fontWeight: 700, color: C.text, cursor: 'pointer', textDecoration: 'underline', textDecorationStyle: 'dotted', textUnderlineOffset: 3 },
+    children: label
+  })
+  if (!(SDK.Popover && SDK.PopoverTrigger && SDK.PopoverContent)) return jsx('strong', { children: label })
+  return jsxs(SDK.Popover, {
+    open,
+    onOpenChange: setOpen,
+    children: [
+      jsx(SDK.PopoverTrigger, { asChild: true, children: trigger }),
+      jsx(SDK.PopoverContent, {
+        align: 'start',
+        className: 'w-auto',
+        style: { maxHeight: 420, overflowY: 'auto' },
+        children: jsx(CheapestList, { current: entry, onPick, close: () => setOpen(false) })
+      })
+    ]
+  })
+}
+
 /** The plain-terms cost line: a word and a meter for cost per task, then what you pay per token. */
-function CostRow({ entry, providerRow, modelId }) {
+function CostRow({ entry, providerRow, modelId, onPick }) {
   const cs = costStanding(entry)
-  const text = costSentence(entry, providerRow, modelId)
-  if (!cs && !text) return null
+  const price = priceSentence(entry, providerRow, modelId)
+  if (!cs && !price) return null
+  const text = cs
+    ? [
+        `${cs.word}: ${fmtUsd(cs.cost)} per task on the Hermes Index, `,
+        jsx(CheapestLink, { cs, entry, onPick }, 'link'),
+        ` of ${cs.of}. `,
+        price
+      ]
+    : price
   // More bars = cheaper, so a full meter reads as good, like the areas below.
   const bars = cs ? (cs.word === 'Cheap' ? 4 : cs.word === 'Mid-priced' ? 2 : 1) : 0
   return jsxs('div', {
@@ -1261,7 +1359,7 @@ function CostRow({ entry, providerRow, modelId }) {
   })
 }
 
-function PlainTerms({ entry, providerRow, modelId }) {
+function PlainTerms({ entry, providerRow, modelId, onPick }) {
   const standings = AREAS.map(a => areaStanding(entry, a)).filter(Boolean)
   if (!standings.length) return null
   return jsxs('div', {
@@ -1276,7 +1374,7 @@ function PlainTerms({ entry, providerRow, modelId }) {
       }),
       jsx('div', { style: { fontSize: 14.5, fontWeight: 600, lineHeight: 1.35 }, children: plainHeadline(standings) }),
       jsx(ValueLine, { verdict: frontierVerdict(entry), style: { fontSize: 13 } }),
-      jsx(CostRow, { entry, providerRow, modelId }),
+      jsx(CostRow, { entry, providerRow, modelId, onPick }),
       jsx('div', {
         style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '10px 24px' },
         children: standings.map(s =>
@@ -1616,7 +1714,7 @@ function Detail({ sel, providerRow, measuredAll, currentModel, onPick, compare }
     children: [
       header,
       entry.hermes_index
-        ? jsx(PlainTerms, { entry, providerRow, modelId: sel.model })
+        ? jsx(PlainTerms, { entry, providerRow, modelId: sel.model, onPick })
         : jsxs('div', {
             style: { ...S.card, marginTop: 16, maxWidth: 980 },
             children: [
@@ -1972,7 +2070,7 @@ function PickerPane({ sel, sessionId, onSelect }) {
   })
 }
 
-function RankRow({ model, place, active, onPick }) {
+function RankRow({ model, place, active, onPick, value }) {
   const [hover, setHover] = useState(false)
   return jsxs('button', {
     type: 'button',
@@ -1986,7 +2084,7 @@ function RankRow({ model, place, active, onPick }) {
     children: [
       jsx('span', { style: { width: 16, textAlign: 'right', color: C.text3, fontVariantNumeric: 'tabular-nums' }, children: place }),
       jsx('span', { style: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, children: model.name }),
-      jsx('span', { style: { color: C.text3, fontVariantNumeric: 'tabular-nums' }, children: model.hermes_index.v.toFixed(1) })
+      jsx('span', { style: { color: C.text3, fontVariantNumeric: 'tabular-nums' }, children: value ?? model.hermes_index.v.toFixed(1) })
     ]
   })
 }
@@ -2024,17 +2122,21 @@ function RankList({ sel, onPick }) {
   const group = useValue($rankGroup)
   const collapsed = useValue($rankCollapsed)
   const onlyMine = useValue($onlyMine)
+  const sort = useValue($rankSort)
   const [query, setQuery] = useState('')
   const first = RANKED[0]
   if (!first) return null
   const mine = onlyMine && avail.size > 0
   const q = fold(query)
-  const shown = RANKED.map((m, i) => ({ m, place: i + 1 })).filter(
+  const byCost = sort === 'cost'
+  const order = byCost ? PLOTTED.slice().sort((a, b) => a.cost_per_task_usd.v - b.cost_per_task_usd.v) : RANKED
+  const shown = order.map((m, i) => ({ m, place: i + 1 })).filter(
     ({ m }) =>
       (!mine || avail.has(m.id)) &&
       (!q || [m.name, m.id, m.vendor, ...(m.aliases ?? []), ...(avail.get(m.id) ?? [])].some(s => fold(s).includes(q)))
   )
-  const row = ({ m, place }) => jsx(RankRow, { model: m, place, active: m === active, onPick }, m.id)
+  const row = ({ m, place }) =>
+    jsx(RankRow, { model: m, place, active: m === active, onPick, value: byCost ? fmtUsd(m.cost_per_task_usd.v) : undefined }, m.id)
   let body
   if (!shown.length) {
     body = [jsx('div', { style: { ...S.muted, padding: '6px 12px' }, children: 'No scored model matches.' }, 'none')]
@@ -2061,7 +2163,7 @@ function RankList({ sel, onPick }) {
             children: [
               jsx(Codicon, { name: closed ? 'chevron-right' : 'chevron-down', size: 12 }),
               jsx('span', { style: { flex: 1, minWidth: 0, textTransform: 'uppercase', letterSpacing: 0.3 }, children: v }),
-              jsx('span', { style: { color: C.text3, fontWeight: 400 }, children: `${rows.length} · best #${rows[0].place}` })
+              jsx('span', { style: { color: C.text3, fontWeight: 400 }, children: `${rows.length} · ${byCost ? "cheapest" : "best"} #${rows[0].place}` })
             ]
           },
           'g:' + v
@@ -2077,7 +2179,10 @@ function RankList({ sel, onPick }) {
     children: [
       jsxs('div', {
         style: S.ranksHead,
-        children: [jsx('span', { children: 'Ranked by Hermes Index' }), jsx(SourceTag, { field: first.hermes_index })]
+        children: [
+          jsx('span', { children: byCost ? 'Cheapest per task first' : 'Ranked by Hermes Index' }),
+          jsx(SourceTag, { field: byCost ? first.cost_per_task_usd : first.hermes_index })
+        ]
       }),
       jsxs('div', {
         style: { display: 'flex', gap: 6, alignItems: 'center', padding: '2px 12px 6px' },
@@ -2085,7 +2190,7 @@ function RankList({ sel, onPick }) {
           jsx('input', {
             type: 'search',
             value: query,
-            placeholder: 'Filter by model, maker or provider',
+            placeholder: 'Filter models',
             'aria-label': 'Filter the ranking by model, maker or provider',
             onChange: e => setQuery(e.target.value),
             onKeyDown: e => {
@@ -2105,6 +2210,12 @@ function RankList({ sel, onPick }) {
               color: C.text,
               outline: 'none'
             }
+          }),
+          jsx(RankToggle, {
+            on: byCost,
+            label: 'By cost',
+            title: 'Sort the ranking by cost per task, cheapest first',
+            onClick: () => setFilter($rankSort, 'rankSort', byCost ? 'score' : 'cost')
           }),
           jsx(RankToggle, { on: group, label: 'By maker', title: 'Group the ranking by maker', onClick: () => setFilter($rankGroup, 'rankGroup', !group) }),
           avail.size > 0
@@ -2448,7 +2559,12 @@ function QuickLook() {
             children: [
               label('Price'),
               line(priceText, { fontSize: 12.5, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }),
-              cs ? line(`${cs.word}: ${fmtUsd(cs.cost)} per task, ${cs.place === 1 ? 'the cheapest' : `${ordinal(cs.place)} cheapest`} of ${cs.of}`, { fontSize: 11.5, opacity: 0.8 }) : null
+              cs
+                ? line([`${cs.word}: ${fmtUsd(cs.cost)} per task, `, jsx('strong', { style: { fontWeight: 700 }, children: cheapestWords(cs) }, 'w'), ` of ${cs.of}`], { fontSize: 11.5, opacity: 0.85 })
+                : null,
+              cs && cs.place > 1
+                ? line(`Cheapest scored: ${cheapestScored().name}, ${fmtUsd(cheapestScored().cost_per_task_usd.v)} per task`, { fontSize: 11, opacity: 0.7 })
+                : null
             ]
           })
         : null,
@@ -2553,6 +2669,7 @@ export default {
     $onlyMine.set(storageGet('onlyMine', false) === true)
     $rankGroup.set(storageGet('rankGroup', false) === true)
     $rankCollapsed.set(list(storageGet('rankCollapsed', [])))
+    $rankSort.set(storageGet('rankSort', 'score') === 'cost' ? 'cost' : 'score')
     restoreData()
     ctx.onDispose(() => {
       pluginCtx = null
