@@ -32,7 +32,6 @@ import {
   ModelCatalogMenu,
   ModelMenuCloseContext,
   PALETTE_AREA,
-  queryClient,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   Switch,
@@ -49,6 +48,8 @@ const REPO_URL = 'https://github.com/tuancookiez-hub/hermes-model-explainer'
 // The public data file. Plain JSON: parsed, validated and shown as text, never run.
 const DATA_URL = 'https://raw.githubusercontent.com/tuancookiez-hub/hermes-model-explainer/main/data/models.json'
 const DATA_CHECK_MS = 24 * 60 * 60 * 1000
+// After a failed check (offline, GitHub error) try again in an hour, not a day.
+const DATA_RETRY_MS = 60 * 60 * 1000
 const DATA_TIMEOUT_MS = 15_000
 const MAX_DATA_CHARS = 2_000_000
 const MAX_COMPARE = 4
@@ -349,8 +350,8 @@ const S = {
 const $pendingSelect = atom(null)
 /** Locally measured speed/spend, keyed by the model id Hermes reported. */
 const $measured = atom({})
-/** The newest model.options payload the picker read: { providers }. */
-const $options = atom({ providers: null })
+/** The newest model.options payload read: { providers, provider, model, sid } (sid: the chat it was read for). */
+const $options = atom({ providers: null, sid: '' })
 /** Models picked for comparison: [{ provider, model }]. */
 const $compare = atom([])
 /** Where the active data came from: { origin, checking, checkedAt, problem }. */
@@ -386,7 +387,7 @@ async function catalogRequest(method, params = {}) {
   const scope = sessionId ? { session_id: sessionId } : profile ? { profile } : {}
   const res = await host.request(method, { ...rest, ...scope })
   if (!Array.isArray(res?.providers)) return res
-  $options.set({ providers: res.providers, provider: res.provider ?? null, model: res.model ?? null })
+  $options.set({ providers: res.providers, provider: res.provider ?? null, model: res.model ?? null, sid: sessionId })
   return {
     ...res,
     providers: res.providers.map(p => ({
@@ -418,7 +419,8 @@ async function checkData(force = false) {
   if ($data.get().checking) return
   if (!force) {
     if (storageGet('dataUpdates', true) === false) return
-    if (Date.now() - storageGet('dataCheckedAt', 0) < DATA_CHECK_MS) return
+    // dataNextAt is absent on installs from before 0.9.3; fall back to a day after the last check.
+    if (Date.now() < storageGet('dataNextAt', storageGet('dataCheckedAt', 0) + DATA_CHECK_MS)) return
   }
   $data.set({ ...$data.get(), checking: true })
   let problem = null
@@ -445,6 +447,7 @@ async function checkData(force = false) {
   }
   const checkedAt = Date.now()
   storageSet('dataCheckedAt', checkedAt)
+  storageSet('dataNextAt', checkedAt + (problem ? DATA_RETRY_MS : DATA_CHECK_MS))
   storageSet('dataProblem', problem)
   $data.set({ ...$data.get(), checking: false, checkedAt, problem })
 }
@@ -484,7 +487,21 @@ function startTracker(ctx) {
     }, 5000)
   }
 
+  // A chat or model switch updates the usage, session and model atoms one after another, in
+  // no set order. Reading all three a moment after the last usage change sees them settled, so
+  // a call is not credited to the chat or model being left; it also batches bursts of updates.
+  let latest = null
+  let pending = null
   const onUsage = usage => {
+    latest = usage
+    if (pending) return
+    pending = ctx.setTimeout(() => {
+      pending = null
+      record(latest)
+    }, 300)
+  }
+
+  const record = usage => {
     const sid = host.state.focusedSessionId?.get?.()
     const model = host.state.model?.get?.()
     if (!usage || !sid || !model || typeof usage.calls !== 'number') return
@@ -1505,10 +1522,12 @@ async function switchModel(sel, label) {
       ...(confirmed ? { confirm_expensive_model: true } : {})
     })
   const finish = res => {
-    void queryClient.invalidateQueries({ queryKey: ['model-options'] })
+    void SDK.queryClient?.invalidateQueries?.({ queryKey: ['model-options'] })
+    // Focus can move to another chat while the request runs; name the chat that was switched.
+    const where = !sessionId ? '' : (host.state.focusedSessionId?.get?.() || '') === sessionId ? ' in this chat' : ' in the chat you switched from'
     host.notify?.({
       kind: res?.deferred ? 'info' : 'success',
-      message: res?.deferred ? `${label} will be used from the next turn.` : `Now using ${label}${sessionId ? ' in this chat' : ''}.`
+      message: res?.deferred ? `${label} will be used from the next turn${where}.` : `Now using ${label}${where}.`
     })
   }
   const failed = `Could not switch to ${label}.`
@@ -2331,7 +2350,7 @@ function ExplainerPage({ popup = false } = {}) {
   // Opened before the gateway connected? Have the picker read again as soon as it does.
   const gatewayWas = useRef(gateway)
   useEffect(() => {
-    if (gateway === 'open' && gatewayWas.current !== 'open') void queryClient.invalidateQueries({ queryKey: ['model-options'] })
+    if (gateway === 'open' && gatewayWas.current !== 'open') void SDK.queryClient?.invalidateQueries?.({ queryKey: ['model-options'] })
     gatewayWas.current = gateway
   }, [gateway])
 
@@ -2413,7 +2432,7 @@ const COMPOSER_ACTIONS_AREA = SDK.COMPOSER_AREAS?.actions ?? 'composer.actions'
 // the card opens, at most once a minute, and kept in memory only.
 // ---------------------------------------------------------------------------
 
-const $balance = atom({ at: 0, text: null, detail: null })
+const $balance = atom({ at: 0, text: null, detail: null, sid: '' })
 let optionsAt = 0
 let balanceAt = 0
 const READ_EVERY_MS = 60_000
@@ -2428,24 +2447,35 @@ async function refreshOptions() {
   // Hermes answers usage from its cache and refreshes it in the background, so a reading with no
   // usage yet is retried on the next hover after a few seconds rather than a minute.
   // A model switch can change the provider, so a reading taken for another model is re-read.
+  // A reading for another chat is re-read too, and a reply that lands after the chat or model
+  // changed is dropped so it cannot overwrite the newer chat's row.
   const o = $options.get()
+  const sid = host.state.focusedSessionId?.get?.() || ''
+  const model = host.state.model.get()
   const fresh = o.providers?.some(p => rowUsage(p)) ? READ_EVERY_MS : 5_000
-  if (Date.now() - optionsAt < fresh && o.providers && o.model === host.state.model.get()) return
-  optionsAt = Date.now()
+  if (Date.now() - optionsAt < fresh && o.providers && o.model === model && o.sid === sid) return
+  const at = (optionsAt = Date.now())
   try {
     const res = await host.request('model.options', chatScope())
-    if (Array.isArray(res?.providers)) $options.set({ providers: res.providers, provider: res.provider ?? null, model: res.model ?? null })
+    const moved = (host.state.focusedSessionId?.get?.() || '') !== sid || host.state.model.get() !== model
+    if (moved) {
+      if (optionsAt === at) optionsAt = 0
+      return
+    }
+    if (Array.isArray(res?.providers)) $options.set({ providers: res.providers, provider: res.provider ?? null, model: res.model ?? null, sid })
   } catch {
-    /* the card shows what it has */
+    // The card shows what it has; the next hover or tick tries again.
+    if (optionsAt === at) optionsAt = 0
   }
 }
 
 const money = n => (typeof n === 'number' && Number.isFinite(n) ? `$${n.toFixed(2)}` : null)
 
 async function refreshBalance() {
-  if (Date.now() - balanceAt < READ_EVERY_MS) return
-  balanceAt = Date.now()
   const sessionId = host.state.focusedSessionId?.get?.() || ''
+  if (Date.now() - balanceAt < READ_EVERY_MS && $balance.get().sid === sessionId) return
+  const at = (balanceAt = Date.now())
+  const still = () => (host.state.focusedSessionId?.get?.() || '') === sessionId
   try {
     if (sessionId) {
       const res = await host.request('session.account_usage', { session_id: sessionId })
@@ -2455,16 +2485,21 @@ async function refreshBalance() {
           money(u.subscription_remaining_usd) ? `${money(u.subscription_remaining_usd)} plan` : null,
           money(u.topup_remaining_usd) ? `${money(u.topup_remaining_usd)} top-up` : null
         ].filter(Boolean)
-        $balance.set({ at: Date.now(), text: money(u.total_spendable_usd), detail: detail.join(' + ') || null, plan: u.plan_name ?? null })
+        if (still()) $balance.set({ at: Date.now(), text: money(u.total_spendable_usd), detail: detail.join(' + ') || null, plan: u.plan_name ?? null, sid: sessionId })
         return
       }
     }
     const state = await host.request('billing.state', {})
+    if (!still()) return
     if (state?.ok && state.logged_in && state.balance_display) {
-      $balance.set({ at: Date.now(), text: state.balance_display, detail: null, plan: null })
+      $balance.set({ at: Date.now(), text: state.balance_display, detail: null, plan: null, sid: sessionId })
+      return
     }
+    $balance.set({ at: Date.now(), text: null, detail: null, plan: null, sid: sessionId })
   } catch {
-    /* no Nous account, or Hermes is offline: no balance line */
+    // No Nous account, or Hermes is offline: no balance line, and the next hover tries again.
+    if (balanceAt === at) balanceAt = 0
+    if (still()) $balance.set({ at: 0, text: null, detail: null, plan: null, sid: sessionId })
   }
 }
 
@@ -2603,17 +2638,20 @@ function UsageGauges({ row, model }) {
  */
 function QuickLook() {
   const model = useValue(host.state.model)
+  const sid = useValue(host.state.focusedSessionId) || ''
   const opts = useValue($options)
-  const balance = useValue($balance)
+  const read = useValue($balance)
+  // Readings taken for another chat are not shown while this chat's are on their way.
+  const balance = read.sid === sid ? read : {}
   useValue($data)
   useEffect(() => {
     void refreshOptions()
     void refreshBalance()
-  }, [model])
+  }, [model, sid])
   const entry = lookup(model)
   const standings = entry ? AREAS.map(a => areaStanding(entry, a)).filter(Boolean) : []
   const rank = entry ? rankOf(entry) : null
-  const row = currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null)
+  const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null) : null
   const live = livePrice(row, model)
   const cs = costStanding(entry)
   const line = (children, style, key) => jsx('div', { style, children }, key)
@@ -2690,13 +2728,21 @@ function QuickLook() {
  */
 function UsageIcon() {
   const model = useValue(host.state.model)
+  const sid = useValue(host.state.focusedSessionId) || ''
   const opts = useValue($options)
   useEffect(() => {
     void refreshOptions()
-    const t = setInterval(() => void refreshOptions(), READ_EVERY_MS)
-    return () => clearInterval(t)
-  }, [model])
-  const row = currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null)
+    const tick = () => {
+      if (!document.hidden) void refreshOptions()
+    }
+    const t = setInterval(tick, READ_EVERY_MS)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(t)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [model, sid])
+  const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null) : null
   const used = tightestUsed(row)
   const icon = jsx(Codicon, { name: 'graph', size: 16 })
   if (used === null) return icon
