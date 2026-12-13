@@ -60,8 +60,9 @@ in a test build of the real app components, with a sample provider list.
 In a chat, a **graph button in the composer, next to the model pill**, shows the
 chat's current model at a glance when you hover it: what you pay, Hermes Index
 score, rank, cost per task, the plain-terms sentence and a meter per area, then the
-usage left on the provider this chat runs on (a Nous plan's allowance, or a
-subscription's windows such as Claude's session and weekly limits) and your Nous
+usage on the provider this chat runs on, as percent used the way Claude Code shows
+it (a Nous plan's allowance, or a subscription's windows such as Claude's session
+and weekly limits) and your Nous
 balance. A ring around the button fills as that provider nears its tightest limit.
 Click it and the same
 explainer opens as a pop-up: read up on a model, compare, press **Use this model**,

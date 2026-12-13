@@ -2426,7 +2426,7 @@ const PopupClose = createContext(null)
 const COMPOSER_ACTIONS_AREA = SDK.COMPOSER_AREAS?.actions ?? 'composer.actions'
 
 // ---------------------------------------------------------------------------
-// Account readouts for the hover card: your plan's usage left (Hermes' model list carries
+// Account readouts for the hover card: your plan's usage (Hermes' model list carries
 // it per provider, the same gauges the picker draws) and your Nous balance (the read-only
 // account-usage call behind /usage, or billing.state outside a chat). Both are read when
 // the card opens, at most once a minute, and kept in memory only.
@@ -2532,6 +2532,10 @@ function tightestUsed(row) {
   return lefts.length ? 1 - Math.min(...lefts) : null
 }
 
+/** Bar and ring colour for a fraction used: accent, amber from 75%, warning from 90%. */
+const usageTone = used =>
+  used >= 0.9 ? C.warn : used >= 0.75 ? 'color-mix(in oklab, ' + C.warn + ' 60%, ' + C.accent + ')' : C.accent
+
 const isoMs = s => {
   const ms = typeof s === 'string' ? Date.parse(s) : NaN
   return Number.isFinite(ms) ? ms : null
@@ -2590,7 +2594,7 @@ function UsageGauges({ row, model }) {
       key
     )
   const aside = free ? 'this model is free' : mult ? `this model uses ${mult}×` : null
-  if (!rows.length) return head('Usage left', aside, 'h')
+  if (!rows.length) return head('Plan usage', aside, 'h')
   return jsx('div', {
     style: { display: 'flex', flexDirection: 'column', gap: 6 },
     children: rows.map((p, i) => {
@@ -2600,23 +2604,27 @@ function UsageGauges({ row, model }) {
         {
           style: { display: 'flex', flexDirection: 'column', gap: 3 },
           children: [
-            head(`Usage left · ${u.title}`, i === 0 && p === row ? aside : null, 'h'),
+            head(`Plan usage · ${u.title}`, i === 0 && p === row ? aside : null, 'h'),
+            // Shown as percent used, the way Claude Code and the provider's own pages show it;
+            // the bar fills as the limit nears, like the ring on the button.
             ...u.gauges.map((g, k) => {
-              const pct = g.left === null ? null : Math.round(g.left * 100)
+              const used = g.note === 'limited' ? 1 : g.left === null ? null : 1 - g.left
+              const pct = used === null ? null : Math.round(used * 100)
               const when = resetsIn(g.resetMs)
               return jsxs(
                 'div',
                 {
-                  style: { display: 'grid', gridTemplateColumns: '92px 1fr 72px', gap: 8, alignItems: 'center', fontSize: 11 },
+                  style: { display: 'grid', gridTemplateColumns: '92px 1fr 88px', gap: 8, alignItems: 'center', fontSize: 11 },
+                  title: when ? `Resets in ${when}` : undefined,
                   children: [
                     jsx('span', { style: { opacity: 0.85, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }, children: g.label }),
                     jsx('span', {
                       style: { height: 5, borderRadius: 3, background: 'color-mix(in oklab, currentColor 18%, transparent)', overflow: 'hidden' },
-                      children: jsx('span', { style: { display: 'block', height: '100%', width: `${pct ?? 0}%`, background: (g.left ?? 0) < 0.15 ? C.warn : C.accent } })
+                      children: jsx('span', { style: { display: 'block', height: '100%', width: `${pct ?? 0}%`, background: usageTone(used ?? 0) } })
                     }),
                     jsx('span', {
                       style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums', opacity: 0.85 },
-                      children: g.note === 'unknown' ? 'unknown' : `${g.note === 'limited' ? 'out' : `${pct}%`}${when ? ` · ${when}` : ''}`
+                      children: g.note === 'unknown' ? 'unknown' : `${g.note === 'limited' ? 'limit hit' : `${pct}% used`}${when ? ` · ${when}` : ''}`
                     })
                   ]
                 },
@@ -2634,7 +2642,7 @@ function UsageGauges({ row, model }) {
 /**
  * What hovering the composer button shows: the chat's model at a glance (what you pay, cost per
  * task, the plain-terms sentence and value verdict, a meter per area), then your plan's usage
- * left and your Nous balance. Clicking opens the full explainer.
+ * used and your Nous balance. Clicking opens the full explainer.
  */
 function QuickLook() {
   const model = useValue(host.state.model)
@@ -2748,7 +2756,7 @@ function UsageIcon() {
   if (used === null) return icon
   const r = 11
   const len = 2 * Math.PI * r
-  const tone = used >= 0.9 ? C.warn : used >= 0.75 ? 'color-mix(in oklab, ' + C.warn + ' 60%, ' + C.accent + ')' : C.accent
+  const tone = usageTone(used)
   return jsxs('span', {
     style: { position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26 },
     'data-usage-used': Math.round(used * 100),
