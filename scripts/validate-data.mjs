@@ -47,7 +47,7 @@ export function validateData(data, { strict = false } = {}) {
     for (const k of ['license', 'note']) if (s[k] !== undefined && !isText(s[k], 2000)) fail(`source ${id}: ${k} must be text`)
   }
 
-  const NUMERIC = ['hermes_index', 'cost_per_task_usd', 'context_tokens', 'max_input_tokens', 'max_output_tokens', 'price_input_per_mtok', 'price_output_per_mtok']
+  const NUMERIC = ['hermes_index', 'epoch_eci', 'cost_per_task_usd', 'context_tokens', 'max_input_tokens', 'max_output_tokens', 'price_input_per_mtok', 'price_output_per_mtok']
   const KNOWN = new Set(['id', 'name', 'vendor', 'aliases', 'summary', 'hermes_index_suites', 'abilities', 'reasoning_curve', ...NUMERIC])
   const ABILITIES = new Set(['reasoning', 'tools', 'vision', 'pdf', 'audio', 'video'])
   const keys = new Map()
@@ -86,6 +86,14 @@ export function validateData(data, { strict = false } = {}) {
       if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) fail(`${at}.${k}: v must be a non-negative number`)
     }
     if (typeof m.hermes_index?.v === 'number' && m.hermes_index.v > 100) fail(`${at}.hermes_index: 0-100`)
+    if (m.epoch_eci !== undefined) {
+      // Epoch Capabilities Index: an open-ended scale (frontier models sit near 170), with an
+      // optional 90% credible interval.
+      const e = m.epoch_eci
+      if (typeof e?.v === 'number' && e.v > 1000) fail(`${at}.epoch_eci: v out of range`)
+      for (const k of ['low', 'high']) if (e?.[k] !== undefined && !(typeof e[k] === 'number' && Number.isFinite(e[k]))) fail(`${at}.epoch_eci.${k}: must be a number`)
+      if (typeof e?.low === 'number' && typeof e?.high === 'number' && !(e.low <= e.v && e.v <= e.high)) fail(`${at}.epoch_eci: low <= v <= high`)
+    }
     if (m.hermes_index_suites !== undefined) {
       checkField(`${at}.hermes_index_suites`, m.hermes_index_suites)
       const suites = m.hermes_index_suites?.v

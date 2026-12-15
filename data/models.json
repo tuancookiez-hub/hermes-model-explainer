@@ -1,13 +1,13 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-15",
   "notes": "Every value cites a source id from \"sources\". Speed (tokens/sec) is not stored here: the plugin measures it on your machine. No reasoning-level data exists yet; add \"reasoning_curve\" only with a citable source.",
   "sources": {
-    "hermes-index-2026-12-06": {
+    "hermes-index-2026-12-15": {
       "title": "Hermes Index — Agentic Model Leaderboard (Nous Research)",
-      "url": "https://portal.nousresearch.com/bench",
-      "retrieved": "2026-12-06",
+      "url": "https://hermesagent.com/bench",
+      "retrieved": "2026-12-15",
       "license": "Page footer reads \"MIT License\"; whether that covers leaderboard data is unconfirmed.",
       "note": "Mean pass@1 over Hermes Bench, TerminalBench 4, TerminalBench Science and SkillsBench (clean). Every run uses the Hermes Agent harness with reasoning effort set to high where the model offers it. The page publishes no snapshot date, so the retrieval date is used."
     },
@@ -18,75 +18,54 @@
       "license": "MIT",
       "note": "One-line explanations written by the maintainer from the sourced values in this file. Open a correction report if one is wrong."
     },
-    "models-dev-anthropic-2026-12-06": {
+    "models-dev-anthropic-2026-12-15": {
       "title": "models.dev — Anthropic listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"anthropic\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-openai-2026-12-06": {
+    "models-dev-openai-2026-12-15": {
       "title": "models.dev — OpenAI listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"openai\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-xai-2026-12-06": {
-      "title": "models.dev — xAI listing",
-      "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
-      "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"xai\". Prices are that host's prices; other hosts can differ."
-    },
-    "models-dev-zai-2026-12-06": {
-      "title": "models.dev — Z.AI listing",
-      "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
-      "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"zai\". Prices are that host's prices; other hosts can differ."
-    },
-    "models-dev-moonshotai-2026-12-06": {
-      "title": "models.dev — Moonshot AI listing",
-      "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
-      "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"moonshotai\". Prices are that host's prices; other hosts can differ."
-    },
-    "models-dev-google-2026-12-06": {
-      "title": "models.dev — Google listing",
-      "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
-      "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"google\". Prices are that host's prices; other hosts can differ."
-    },
-    "models-dev-openrouter-2026-12-06": {
+    "models-dev-openrouter-2026-12-15": {
       "title": "models.dev — OpenRouter listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"openrouter\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-alibaba-2026-12-06": {
-      "title": "models.dev — Alibaba listing",
+    "models-dev-xai-2026-12-15": {
+      "title": "models.dev — xAI listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"alibaba\". Prices are that host's prices; other hosts can differ."
+      "note": "Limits, modalities and $/Mtok as listed for host \"xai\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-stepfun-2026-12-06": {
-      "title": "models.dev — StepFun (China) listing",
+    "models-dev-zai-2026-12-15": {
+      "title": "models.dev — Z.ai listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"stepfun\". Prices are that host's prices; other hosts can differ."
+      "note": "Limits, modalities and $/Mtok as listed for host \"zai\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-novita-ai-2026-12-06": {
-      "title": "models.dev — Novita AI listing",
+    "models-dev-moonshotai-2026-12-15": {
+      "title": "models.dev — Moonshot AI listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok as listed for host \"novita-ai\". Prices are that host's prices; other hosts can differ."
+      "note": "Limits, modalities and $/Mtok as listed for host \"moonshotai\". Prices are that host's prices; other hosts can differ."
+    },
+    "models-dev-google-2026-12-15": {
+      "title": "models.dev — Google listing",
+      "url": "https://models.dev/api.json",
+      "retrieved": "2026-12-15",
+      "license": "MIT (sst/models.dev)",
+      "note": "Limits, modalities and $/Mtok as listed for host \"google\". Prices are that host's prices; other hosts can differ."
     },
     "models-dev-deepseek-2026-12-06": {
       "title": "models.dev — DeepSeek listing",
@@ -95,40 +74,68 @@
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"deepseek\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-minimax-2026-12-06": {
+    "models-dev-alibaba-2026-12-15": {
+      "title": "models.dev — Alibaba listing",
+      "url": "https://models.dev/api.json",
+      "retrieved": "2026-12-15",
+      "license": "MIT (sst/models.dev)",
+      "note": "Limits, modalities and $/Mtok as listed for host \"alibaba\". Prices are that host's prices; other hosts can differ."
+    },
+    "models-dev-stepfun-2026-12-15": {
+      "title": "models.dev — StepFun listing",
+      "url": "https://models.dev/api.json",
+      "retrieved": "2026-12-15",
+      "license": "MIT (sst/models.dev)",
+      "note": "Limits, modalities and $/Mtok as listed for host \"stepfun\". Prices are that host's prices; other hosts can differ."
+    },
+    "models-dev-novita-ai-2026-12-15": {
+      "title": "models.dev — Novita AI listing",
+      "url": "https://models.dev/api.json",
+      "retrieved": "2026-12-15",
+      "license": "MIT (sst/models.dev)",
+      "note": "Limits, modalities and $/Mtok as listed for host \"novita-ai\". Prices are that host's prices; other hosts can differ."
+    },
+    "models-dev-deepseek-2026-12-15": {
+      "title": "models.dev — DeepSeek listing",
+      "url": "https://models.dev/api.json",
+      "retrieved": "2026-12-15",
+      "license": "MIT (sst/models.dev)",
+      "note": "Limits, modalities and $/Mtok as listed for host \"deepseek\". Prices are that host's prices; other hosts can differ."
+    },
+    "models-dev-minimax-2026-12-15": {
       "title": "models.dev — MiniMax listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"minimax\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-xiaomi-2026-12-06": {
+    "models-dev-xiaomi-2026-12-15": {
       "title": "models.dev — Xiaomi listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"xiaomi\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-meta-2026-12-06": {
+    "models-dev-meta-2026-12-15": {
       "title": "models.dev — Meta listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"meta\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-mistral-2026-12-06": {
+    "models-dev-mistral-2026-12-15": {
       "title": "models.dev — Mistral listing",
       "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "license": "MIT (sst/models.dev)",
       "note": "Limits, modalities and $/Mtok as listed for host \"mistral\". Prices are that host's prices; other hosts can differ."
     },
-    "models-dev-llmgateway-providers-2026-12-07": {
-      "title": "models.dev — LLM Gateway listing (maker-hosted rows)",
-      "url": "https://models.dev/api.json",
-      "retrieved": "2026-12-07",
-      "license": "MIT (sst/models.dev)",
-      "note": "Limits, modalities and $/Mtok from the rows for the maker's own API (anthropic/…, openai/…). The makers' own models.dev listings did not carry these models yet. Prices are that host's; other hosts can differ."
+    "epoch-eci-2026-12-15": {
+      "title": "Epoch Capabilities Index (Epoch AI, Capabilities & benchmarking)",
+      "url": "https://epoch.ai/benchmarks/eci",
+      "retrieved": "2026-12-15",
+      "license": "CC BY 4.0. Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from https://epoch.ai/benchmarks.",
+      "note": "A general capability score that combines results from over 50 benchmarks into one scale (frontier models sit near 170; higher is better), with a 90% credible interval. A different test and scale from the Hermes Index: it does not run models inside Hermes and has no cost per task. Taken from eci_scores.csv in Epoch AI’s benchmark_data.zip."
     }
   },
   "models": [
@@ -143,7 +150,7 @@
       },
       "hermes_index": {
         "v": 63.31,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -152,28 +159,28 @@
           "terminalbench_science": 52.9,
           "skillsbench_clean": 69.6
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 4.99,
-        "src": "hermes-index-2026-12-06",
+        "src": "hermes-index-2026-12-15",
         "note": "Marked provisional on the leaderboard (partial run or estimate)."
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 4,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 20,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -182,7 +189,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 167.9,
+        "low": 165.3,
+        "high": 170.9,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -196,7 +209,7 @@
       },
       "hermes_index": {
         "v": 57.09,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -205,31 +218,31 @@
           "terminalbench_science": 51.4,
           "skillsbench_clean": 52.3
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 1.19,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 10,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -238,7 +251,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 168,
+        "low": 165.2,
+        "high": 171.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -252,7 +271,7 @@
       },
       "hermes_index": {
         "v": 56.25,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -261,31 +280,31 @@
           "terminalbench_science": 57.1,
           "skillsbench_clean": 52.9
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 11.61,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 10,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 50,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -294,7 +313,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 168.5,
+        "low": 165.8,
+        "high": 171.5,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -308,7 +333,7 @@
       },
       "hermes_index": {
         "v": 53.14,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -317,28 +342,28 @@
           "terminalbench_science": 35.7,
           "skillsbench_clean": 66.9
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 2.82,
-        "src": "hermes-index-2026-12-06",
+        "src": "hermes-index-2026-12-15",
         "note": "Marked provisional on the leaderboard (partial run or estimate)."
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 10,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -347,7 +372,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 165.9,
+        "low": 163.4,
+        "high": 168.7,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -361,7 +392,7 @@
       },
       "hermes_index": {
         "v": 44.1,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -370,31 +401,31 @@
           "terminalbench_science": 18.6,
           "skillsbench_clean": 60.5
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 2.23,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 10,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -403,7 +434,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 163.5,
+        "low": 161.3,
+        "high": 166.2,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -417,7 +454,7 @@
       },
       "hermes_index": {
         "v": 41.03,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -426,31 +463,31 @@
           "terminalbench_science": 7.1,
           "skillsbench_clean": 62.4
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.265,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "max_input_tokens": {
         "v": 983040,
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "price_input_per_mtok": {
-        "v": 0.834,
-        "src": "models-dev-openrouter-2026-12-06"
+        "v": 0.417,
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "price_output_per_mtok": {
-        "v": 2.501,
-        "src": "models-dev-openrouter-2026-12-06"
+        "v": 1.2505,
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -458,7 +495,7 @@
           "tools",
           "vision"
         ],
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       }
     },
     {
@@ -472,7 +509,7 @@
       },
       "hermes_index": {
         "v": 39.32,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -481,27 +518,27 @@
           "terminalbench_science": 1.4,
           "skillsbench_clean": 68.8
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 10.77,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 500000,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 500000,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 6,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -510,7 +547,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 156.5,
+        "low": 154.7,
+        "high": 158.4,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -524,7 +567,7 @@
       },
       "hermes_index": {
         "v": 39.23,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -533,34 +576,40 @@
           "terminalbench_science": 1.4,
           "skillsbench_clean": 45.6
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 3.78,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1.4,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 4.4,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "abilities": {
         "v": [
           "reasoning",
           "tools"
         ],
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 157,
+        "low": 155.1,
+        "high": 159.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -574,7 +623,7 @@
       },
       "hermes_index": {
         "v": 39.16,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -583,27 +632,27 @@
           "terminalbench_science": 8.6,
           "skillsbench_clean": 57.5
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 6.5,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 1048576,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 3,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 15,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -612,7 +661,13 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 158.4,
+        "low": 156.6,
+        "high": 160.5,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -626,7 +681,7 @@
       },
       "hermes_index": {
         "v": 38.12,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -635,27 +690,27 @@
           "terminalbench_science": 8.6,
           "skillsbench_clean": 57.9
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 3.17,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.75,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 3.75,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -666,7 +721,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 158.6,
+        "low": 156.7,
+        "high": 160.7,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -680,7 +741,7 @@
       },
       "hermes_index": {
         "v": 37,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -689,27 +750,27 @@
           "terminalbench_science": 8.6,
           "skillsbench_clean": 54.8
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.488,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.1,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.5,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -718,7 +779,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 160.1,
+        "low": 158.1,
+        "high": 162.3,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -732,7 +799,7 @@
       },
       "hermes_index": {
         "v": 36.91,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -741,27 +808,27 @@
           "terminalbench_science": 2.9,
           "skillsbench_clean": 56.5
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.259,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "max_output_tokens": {
         "v": 384000,
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "price_input_per_mtok": {
-        "v": 0.0503,
-        "src": "models-dev-openrouter-2026-12-06"
+        "v": 0.05,
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.48,
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -769,18 +836,22 @@
           "tools",
           "vision"
         ],
-        "src": "models-dev-openrouter-2026-12-06"
+        "src": "models-dev-openrouter-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 156.8,
+        "low": 155.1,
+        "high": 158.8,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
       "id": "deepseek-v4-1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "vendor": "DeepSeek",
-      "aliases": [
-        "deepseek-flash"
-      ],
+      "aliases": [],
       "summary": {
-        "v": "The 17 October build of DeepSeek V4.1 Flash. The Hermes Index scored the earlier V4.1 Flash (12th, $0.259 per task); this build has not been scored yet.",
+        "v": "The 17 October build of DeepSeek V4.1 Flash, replaced on DeepSeek's own API by the 14 December build. Not scored on the Hermes Index.",
         "src": "editorial"
       },
       "context_tokens": {
@@ -806,6 +877,12 @@
           "vision"
         ],
         "src": "models-dev-deepseek-2026-12-06"
+      },
+      "epoch_eci": {
+        "v": 158.8,
+        "low": 156.8,
+        "high": 161.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -819,7 +896,7 @@
       },
       "hermes_index": {
         "v": 36.17,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -828,27 +905,27 @@
           "terminalbench_science": 5.7,
           "skillsbench_clean": 51
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 6.69,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 6,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -858,7 +935,13 @@
           "pdf",
           "video"
         ],
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 157.4,
+        "low": 155.5,
+        "high": 159.6,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -872,7 +955,7 @@
       },
       "hermes_index": {
         "v": 34.95,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -881,27 +964,27 @@
           "terminalbench_science": 2.9,
           "skillsbench_clean": 42.6
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.497,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.15,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.5,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -911,7 +994,13 @@
           "pdf",
           "video"
         ],
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 153.7,
+        "low": 152.1,
+        "high": 155.5,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -925,7 +1014,7 @@
       },
       "hermes_index": {
         "v": 33.89,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -934,31 +1023,31 @@
           "terminalbench_science": 4.8,
           "skillsbench_clean": 54
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.141,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.1,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.5,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -967,7 +1056,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 156.7,
+        "low": 154.9,
+        "high": 158.7,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -981,7 +1076,7 @@
       },
       "hermes_index": {
         "v": 32.83,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -990,31 +1085,31 @@
           "terminalbench_science": 7.1,
           "skillsbench_clean": 42.3
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 1.75,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "max_input_tokens": {
         "v": 1000000,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1.04613,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 2.98895,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1023,7 +1118,7 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       }
     },
     {
@@ -1039,7 +1134,7 @@
       },
       "hermes_index": {
         "v": 24.1,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -1048,11 +1143,11 @@
           "terminalbench_science": 1.4,
           "skillsbench_clean": 31.6
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.467,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       }
     },
     {
@@ -1066,7 +1161,7 @@
       },
       "hermes_index": {
         "v": 21.56,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "hermes_index_suites": {
         "v": {
@@ -1075,34 +1170,34 @@
           "terminalbench_science": 0,
           "skillsbench_clean": 32.4
         },
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "cost_per_task_usd": {
         "v": 0.054,
-        "src": "hermes-index-2026-12-06"
+        "src": "hermes-index-2026-12-15"
       },
       "context_tokens": {
         "v": 262144,
-        "src": "models-dev-novita-ai-2026-12-06"
+        "src": "models-dev-novita-ai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 32768,
-        "src": "models-dev-novita-ai-2026-12-06"
+        "src": "models-dev-novita-ai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.06,
-        "src": "models-dev-novita-ai-2026-12-06"
+        "src": "models-dev-novita-ai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.18,
-        "src": "models-dev-novita-ai-2026-12-06"
+        "src": "models-dev-novita-ai-2026-12-15"
       },
       "abilities": {
         "v": [
           "reasoning",
           "tools"
         ],
-        "src": "models-dev-novita-ai-2026-12-06"
+        "src": "models-dev-novita-ai-2026-12-15"
       }
     },
     {
@@ -1112,19 +1207,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 5,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 25,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1133,7 +1228,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 164.2,
+        "low": 161.9,
+        "high": 166.8,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1143,19 +1244,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 10,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 50,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1164,7 +1265,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 166.4,
+        "low": 164,
+        "high": 169.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1174,19 +1281,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 10,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 50,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1195,7 +1302,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 163.8,
+        "low": 161.5,
+        "high": 166.4,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1205,19 +1318,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 10,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1226,7 +1339,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 156.7,
+        "low": 154.8,
+        "high": 158.9,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1236,19 +1355,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 5,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 25,
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1257,7 +1376,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-anthropic-2026-12-06"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 159.7,
+        "low": 157.8,
+        "high": 161.8,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1267,23 +1392,23 @@
       "aliases": [],
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 5,
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1292,7 +1417,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-openai-2026-12-06"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 166.8,
+        "low": 164.1,
+        "high": 169.8,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1302,19 +1433,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 3,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 15,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1325,7 +1456,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 170.8,
+        "low": 167.7,
+        "high": 174.3,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1335,19 +1472,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 32768,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 4,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 20,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1358,7 +1495,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 168.4,
+        "low": 165.7,
+        "high": 171.7,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1368,19 +1511,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1.5,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 7.5,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1391,7 +1534,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 166.1,
+        "low": 163.5,
+        "high": 169.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1401,19 +1550,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 32768,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 4,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 20,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1424,7 +1573,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 165.9,
+        "low": 163.4,
+        "high": 168.7,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1434,19 +1589,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.75,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 3.75,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1457,7 +1612,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 158.2,
+        "low": 156.3,
+        "high": 160.2,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1467,19 +1628,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.3,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 2.5,
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1490,7 +1651,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-google-2026-12-06"
+        "src": "models-dev-google-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 145.5,
+        "low": 143.9,
+        "high": 147.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1500,19 +1667,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 500000,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 500000,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 6,
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1521,7 +1688,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-xai-2026-12-06"
+        "src": "models-dev-xai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 157.8,
+        "low": 155.9,
+        "high": 159.8,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1531,26 +1704,32 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-deepseek-2026-12-06"
+        "src": "models-dev-deepseek-2026-12-15"
       },
       "max_output_tokens": {
         "v": 393216,
-        "src": "models-dev-deepseek-2026-12-06"
+        "src": "models-dev-deepseek-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.66,
-        "src": "models-dev-deepseek-2026-12-06"
+        "src": "models-dev-deepseek-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 1.98,
-        "src": "models-dev-deepseek-2026-12-06"
+        "src": "models-dev-deepseek-2026-12-15"
       },
       "abilities": {
         "v": [
           "reasoning",
           "tools"
         ],
-        "src": "models-dev-deepseek-2026-12-06"
+        "src": "models-dev-deepseek-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 150.2,
+        "low": 148.5,
+        "high": 152,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1560,19 +1739,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 1048576,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 10,
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1581,7 +1760,13 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-moonshotai-2026-12-06"
+        "src": "models-dev-moonshotai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 160.9,
+        "low": 158.8,
+        "high": 163.3,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1591,19 +1776,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1.4,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 4.4,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1613,7 +1798,13 @@
           "pdf",
           "video"
         ],
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 156.8,
+        "low": 154.7,
+        "high": 159,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1623,19 +1814,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.37,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 1.25,
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1645,7 +1836,7 @@
           "pdf",
           "video"
         ],
-        "src": "models-dev-zai-2026-12-06"
+        "src": "models-dev-zai-2026-12-15"
       }
     },
     {
@@ -1655,19 +1846,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "max_output_tokens": {
         "v": 262144,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_input_per_mtok": {
-        "v": 1.5,
-        "src": "models-dev-alibaba-2026-12-06"
+        "v": 1.413,
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_output_per_mtok": {
-        "v": 4.5,
-        "src": "models-dev-alibaba-2026-12-06"
+        "v": 4.24,
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1677,7 +1868,13 @@
           "pdf",
           "video"
         ],
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 159.8,
+        "low": 157.7,
+        "high": 162.3,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1687,23 +1884,23 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "max_input_tokens": {
         "v": 991808,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "max_output_tokens": {
         "v": 262144,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.06,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.36,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1712,7 +1909,13 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 151.3,
+        "low": 149.3,
+        "high": 153.3,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1722,19 +1925,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_input_per_mtok": {
-        "v": 0.15,
-        "src": "models-dev-alibaba-2026-12-06"
+        "v": 0.113,
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "price_output_per_mtok": {
-        "v": 0.47,
-        "src": "models-dev-alibaba-2026-12-06"
+        "v": 0.382,
+        "src": "models-dev-alibaba-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1743,7 +1946,7 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-alibaba-2026-12-06"
+        "src": "models-dev-alibaba-2026-12-15"
       }
     },
     {
@@ -1753,27 +1956,28 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "max_output_tokens": {
         "v": 262144,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.8,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 3.1,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "abilities": {
         "v": [
           "reasoning",
           "tools",
-          "vision"
+          "vision",
+          "video"
         ],
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       }
     },
     {
@@ -1783,19 +1987,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "max_output_tokens": {
         "v": 524288,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.15,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.6,
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1804,7 +2008,7 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-minimax-2026-12-06"
+        "src": "models-dev-minimax-2026-12-15"
       }
     },
     {
@@ -1814,19 +2018,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.435,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.87,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1836,7 +2040,7 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       }
     },
     {
@@ -1846,19 +2050,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.14,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.28,
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1868,7 +2072,7 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-xiaomi-2026-12-06"
+        "src": "models-dev-xiaomi-2026-12-15"
       }
     },
     {
@@ -1878,19 +2082,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 4,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 20,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1901,7 +2105,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 161.6,
+        "low": 159.5,
+        "high": 164.1,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1911,19 +2121,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "max_output_tokens": {
         "v": 131072,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1.25,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 4.25,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1934,7 +2144,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 158.3,
+        "low": 156.4,
+        "high": 160.5,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1944,19 +2160,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "max_output_tokens": {
         "v": 524288,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.1,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 0.5,
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1967,7 +2183,13 @@
           "audio",
           "video"
         ],
-        "src": "models-dev-meta-2026-12-06"
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 158.3,
+        "low": 156.2,
+        "high": 160.6,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -1977,19 +2199,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1048576,
-        "src": "models-dev-mistral-2026-12-06"
+        "src": "models-dev-mistral-2026-12-15"
       },
       "max_output_tokens": {
         "v": 262144,
-        "src": "models-dev-mistral-2026-12-06"
+        "src": "models-dev-mistral-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 0.7,
-        "src": "models-dev-mistral-2026-12-06"
+        "src": "models-dev-mistral-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 2.1,
-        "src": "models-dev-mistral-2026-12-06"
+        "src": "models-dev-mistral-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -1998,7 +2220,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-mistral-2026-12-06"
+        "src": "models-dev-mistral-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 154.9,
+        "low": 152.5,
+        "high": 157.5,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -2008,23 +2236,23 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "max_input_tokens": {
         "v": 1000000,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "max_output_tokens": {
         "v": 65536,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 1.05043,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 3.00124,
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -2033,7 +2261,7 @@
           "vision",
           "video"
         ],
-        "src": "models-dev-stepfun-2026-12-06"
+        "src": "models-dev-stepfun-2026-12-15"
       }
     },
     {
@@ -2043,19 +2271,19 @@
       "aliases": [],
       "context_tokens": {
         "v": 1000000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 8,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 40,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-anthropic-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -2064,7 +2292,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-anthropic-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 172.3,
+        "low": 169.2,
+        "high": 175.9,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -2074,23 +2308,23 @@
       "aliases": [],
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 2,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 10,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -2099,7 +2333,13 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 167.6,
+        "low": 164.9,
+        "high": 170.7,
+        "src": "epoch-eci-2026-12-15"
       }
     },
     {
@@ -2109,23 +2349,23 @@
       "aliases": [],
       "context_tokens": {
         "v": 1050000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_input_tokens": {
         "v": 922000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "max_output_tokens": {
         "v": 128000,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_input_per_mtok": {
         "v": 8,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "price_output_per_mtok": {
         "v": 40,
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
       },
       "abilities": {
         "v": [
@@ -2134,7 +2374,159 @@
           "vision",
           "pdf"
         ],
-        "src": "models-dev-llmgateway-providers-2026-12-07"
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 170.8,
+        "low": 167.8,
+        "high": 174.3,
+        "src": "epoch-eci-2026-12-15"
+      }
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT 6.3 Astra",
+      "vendor": "OpenAI",
+      "aliases": [],
+      "summary": {
+        "v": "OpenAI's newest Astra, released 11 December, with audio input. Not on the Hermes Index yet; the earlier GPT 6 Astra is third at $11.61 per task.",
+        "src": "editorial"
+      },
+      "context_tokens": {
+        "v": 1050000,
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "max_input_tokens": {
+        "v": 922000,
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "max_output_tokens": {
+        "v": 128000,
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "price_input_per_mtok": {
+        "v": 8,
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "price_output_per_mtok": {
+        "v": 40,
+        "src": "models-dev-openai-2026-12-15"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision",
+          "pdf",
+          "audio"
+        ],
+        "src": "models-dev-openai-2026-12-15"
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "vendor": "DeepSeek",
+      "aliases": [
+        "deepseek-flash"
+      ],
+      "summary": {
+        "v": "The 14 December build, now \"deepseek-flash\" on DeepSeek's API. Not scored yet; the original V4.1 Flash is 12th at $0.259 per task.",
+        "src": "editorial"
+      },
+      "context_tokens": {
+        "v": 1048576,
+        "src": "models-dev-deepseek-2026-12-15"
+      },
+      "max_output_tokens": {
+        "v": 393216,
+        "src": "models-dev-deepseek-2026-12-15"
+      },
+      "price_input_per_mtok": {
+        "v": 0.15,
+        "src": "models-dev-deepseek-2026-12-15"
+      },
+      "price_output_per_mtok": {
+        "v": 0.6,
+        "src": "models-dev-deepseek-2026-12-15"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision"
+        ],
+        "src": "models-dev-deepseek-2026-12-15"
+      }
+    },
+    {
+      "id": "minimax-m4-highspeed",
+      "name": "MiniMax M4 Highspeed",
+      "vendor": "MiniMax",
+      "aliases": [],
+      "context_tokens": {
+        "v": 1000000,
+        "src": "models-dev-minimax-2026-12-15"
+      },
+      "max_output_tokens": {
+        "v": 262144,
+        "src": "models-dev-minimax-2026-12-15"
+      },
+      "price_input_per_mtok": {
+        "v": 1.6,
+        "src": "models-dev-minimax-2026-12-15"
+      },
+      "price_output_per_mtok": {
+        "v": 6.2,
+        "src": "models-dev-minimax-2026-12-15"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision",
+          "video"
+        ],
+        "src": "models-dev-minimax-2026-12-15"
+      }
+    },
+    {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "aliases": [],
+      "context_tokens": {
+        "v": 1048576,
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "max_output_tokens": {
+        "v": 524288,
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "price_input_per_mtok": {
+        "v": 0.07,
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "price_output_per_mtok": {
+        "v": 0.35,
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "abilities": {
+        "v": [
+          "reasoning",
+          "tools",
+          "vision",
+          "pdf",
+          "audio",
+          "video"
+        ],
+        "src": "models-dev-meta-2026-12-15"
+      },
+      "epoch_eci": {
+        "v": 160.3,
+        "low": 157.9,
+        "high": 162.9,
+        "src": "epoch-eci-2026-12-15"
       }
     }
   ]

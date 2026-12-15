@@ -14,12 +14,15 @@ explains that model, and **Use this model** switches your chat to it:
   the same in sentences: which model is better at what, and which is cheapest.
 - **Hermes Index** score and rank, with the per-suite breakdown (Hermes Bench,
   TerminalBench 4, TerminalBench Science, SkillsBench)
+- **Epoch ECI**, Epoch AI's general capability score (built from over 50 benchmarks),
+  shown beside the Hermes Index and never mixed into it. It covers newer models the
+  Hermes Index has not run yet, such as Claude Fable 5.2, GPT 6.2 and Gemini 4
 - **Cost per task** on the Hermes Index, with its place among scored models in bold
   ("the 14th cheapest of 18"); click it for every scored model cheapest first, with what
   you pay for each on your providers
 - A **score-against-cost frontier chart**: every indexed model plotted and named, with the
   Pareto line joining models that score higher than everything cheaper. Switch the
-  score (Hermes Index or any one suite) and the cost (cost per task, input price,
+  score (Hermes Index, Epoch ECI or any one suite) and the cost (cost per task, input price,
   output price, or a 3:1 blended token price) to see a different frontier, show only some makers, or turn on **Only my providers**
   to see the frontier among models you can actually use. Each
   model says whether it is on the line and, if not, which model beats it. Click
@@ -35,7 +38,8 @@ explains that model, and **Use this model** switches your chat to it:
 - A **ranking** of every scored model beside the picker; click one to open it. Filter it
   by model, maker or provider name, group it **by maker** under collapsible headings,
   keep only models your connected providers serve (**Mine**), or sort it **By cost**,
-  cheapest per task first
+  cheapest per task first. Below it, **Not on the Hermes Index yet** lists newer models
+  by their Epoch ECI
 - **Compare** up to four models side by side, with the strongest value in each row
   marked and all four highlighted on the frontier chart
 - A **performance-by-reasoning-effort chart**, shown only for models whose data
@@ -99,10 +103,14 @@ retrieval date, license note and caveats.
 
 Current sources:
 
-- **Hermes Index** ([portal.nousresearch.com/bench](https://portal.nousresearch.com/bench)):
+- **Hermes Index** ([hermesagent.com/bench](https://hermesagent.com/bench)):
   score, per-suite scores and cost per task. Every run is at high reasoning
   effort, so the index has no reasoning-level breakdown. The page has no
   snapshot date, so the retrieval date is used.
+- **Epoch AI** ([epoch.ai/benchmarks/eci](https://epoch.ai/benchmarks/eci), CC BY 4.0):
+  the Epoch Capabilities Index and its 90% range, from Epoch AI's published
+  benchmark data. Epoch AI, ‘Capabilities & benchmarking’, epoch.ai. A general
+  capability score on its own scale, not a Hermes test, with no cost per task.
 - **models.dev** ([models.dev](https://models.dev), MIT): context, input and
   output limits, price, abilities. Prices are for the named host; others differ.
 - **Maintainer**: the one-line explanations, written from the values above.
@@ -110,10 +118,11 @@ Current sources:
 Not used: Artificial Analysis (its terms forbid republishing) and OpenRouter
 (its terms forbid scraping, and it lists resale prices).
 
-**Models not on the Hermes Index** but listed on models.dev by their maker (DeepSeek V4.1 Flash 1017, Gemini 4,
-GLM 5.4, Qwen4, MiniMax M4 and others; 48 models in all as of 2026-12-07) show their
-limits, price and abilities with no score, plain-terms rating or cost per task, and stay
-off the chart. **Models with no data at all** are listed like any other, with whatever
+**Models not on the Hermes Index** but listed on models.dev by their maker (GPT 6.3 Astra, GPT 6.2, Claude Fable 5.2,
+DeepSeek V4.1 Flash 1214, Gemini 4, GLM 5.4, Qwen4, MiniMax M4 and others; 37 models
+as of 2026-12-15, beside the 18 scored ones) show their
+limits, price and abilities with no Hermes Index score, plain-terms rating or cost per
+task. Most have an Epoch ECI, which puts them on the chart when you pick that score. **Models with no data at all** are listed like any other, with whatever
 Hermes itself reports, plus a button to suggest them.
 
 The picker column is Hermes' own model menu, so its provider sections collapse and its
@@ -165,4 +174,5 @@ Requires Hermes ≥ 0.23.0.
 ## License
 
 MIT. Data from models.dev is MIT (sst/models.dev). Hermes Index figures are
-quoted with attribution to Nous Research.
+quoted with attribution to Nous Research. Epoch Capabilities Index figures are CC BY 4.0,
+Epoch AI, ‘Capabilities & benchmarking’, published online at epoch.ai.

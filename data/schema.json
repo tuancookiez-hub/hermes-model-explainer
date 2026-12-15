@@ -40,6 +40,18 @@
             "required": ["v", "src"],
             "properties": { "v": { "type": "object", "additionalProperties": { "type": "number" } }, "src": { "type": "string" } }
           },
+          "epoch_eci": {
+            "type": "object",
+            "required": ["v", "src"],
+            "properties": {
+              "v": { "type": "number", "minimum": 0 },
+              "low": { "type": "number" },
+              "high": { "type": "number" },
+              "src": { "type": "string" },
+              "note": { "type": "string" },
+              "date": { "type": "string" }
+            }
+          },
           "cost_per_task_usd": { "$ref": "#/$defs/number" },
           "context_tokens": { "$ref": "#/$defs/number" },
           "max_input_tokens": { "$ref": "#/$defs/number" },
