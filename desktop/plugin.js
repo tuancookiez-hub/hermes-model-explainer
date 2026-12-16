@@ -2431,8 +2431,9 @@ function ExplainerPage({ popup = false } = {}) {
   const measuredAll = useValue($measured)
   const pending = useValue($pendingSelect)
   const compare = useValue($compare)
-  const currentModel = useValue(host.state.model)
+  const hostModel = useValue(host.state.model)
   const sessionId = useValue(host.state.focusedSessionId)
+  const currentModel = chatModel(opts, sessionId || '', hostModel)
   const gateway = useValue(host.state.gateway)
   useValue($data) // A newer data file re-renders everything derived from it.
   const [sel, setSel] = useState(null)
@@ -2539,10 +2540,22 @@ const COMPOSER_ACTIONS_AREA = SDK.COMPOSER_AREAS?.actions ?? 'composer.actions'
 // the card opens, at most once a minute, and kept in memory only.
 // ---------------------------------------------------------------------------
 
-const $balance = atom({ at: 0, text: null, detail: null, sid: '' })
+const $balance = atom({ at: 0, key: '', kind: null, text: null, detail: null, sid: '', model: '' })
 let optionsAt = 0
 let balanceAt = 0
 const READ_EVERY_MS = 60_000
+// Hermes answers model.options from its cache (a disk read), so a hover re-reads at most this
+// often: that is what notices a model switch in the chat.
+const OPTIONS_FRESH_MS = 5_000
+
+/**
+ * The focused chat's model, from the picker read taken for that chat. host.state.model is the
+ * composer's persisted pick and can lag the live chat (a switch in a session does not always
+ * land there), so it is only the placeholder until the chat's own read arrives.
+ */
+function chatModel(opts, sid, hostModel) {
+  return opts?.sid === sid && opts.model ? opts.model : hostModel || ''
+}
 
 function chatScope() {
   const sessionId = host.state.focusedSessionId?.get?.() || ''
@@ -2551,20 +2564,17 @@ function chatScope() {
 }
 
 async function refreshOptions() {
-  // Hermes answers usage from its cache and refreshes it in the background, so a reading with no
-  // usage yet is retried on the next hover after a few seconds rather than a minute.
-  // A model switch can change the provider, so a reading taken for another model is re-read.
-  // A reading for another chat is re-read too, and a reply that lands after the chat or model
-  // changed is dropped so it cannot overwrite the newer chat's row.
+  // Hermes answers usage from its cache and refreshes it in the background, so a hover retries
+  // after a few seconds. A reading for another chat is re-read, and a reply that lands after the
+  // chat changed is dropped so it cannot overwrite the newer chat's row. The number of models
+  // cannot say whether one switched (host.state.model can lag), so time is the only throttle.
   const o = $options.get()
   const sid = host.state.focusedSessionId?.get?.() || ''
-  const model = host.state.model.get()
-  const fresh = o.providers?.some(p => rowUsage(p)) ? READ_EVERY_MS : 5_000
-  if (Date.now() - optionsAt < fresh && o.providers && o.model === model && o.sid === sid) return
+  if (Date.now() - optionsAt < OPTIONS_FRESH_MS && o.providers && o.sid === sid) return
   const at = (optionsAt = Date.now())
   try {
     const res = await host.request('model.options', chatScope())
-    const moved = (host.state.focusedSessionId?.get?.() || '') !== sid || host.state.model.get() !== model
+    const moved = (host.state.focusedSessionId?.get?.() || '') !== sid
     if (moved) {
       if (optionsAt === at) optionsAt = 0
       return
@@ -2578,35 +2588,66 @@ async function refreshOptions() {
 
 const money = n => (typeof n === 'number' && Number.isFinite(n) ? `$${n.toFixed(2)}` : null)
 
-async function refreshBalance() {
+/** The credit/balance line of a route's account block ("Balance: CNY 36.49", "Credits balance: $12.30"). */
+function balanceFromLines(lines) {
+  for (const raw of lines ?? []) {
+    const m = /^(?:credits?\s+balance|balance)\s*:\s*(.+)$/i.exec(String(raw ?? '').trim())
+    if (m) return m[1].trim()
+  }
+  return null
+}
+
+const isNousRow = row => row?.slug === 'nous' || /nousresearch\.com/i.test(String(row?.api_url ?? ''))
+
+/**
+ * The account block of the chat's own route: the provider's balance where it reports one
+ * (DeepSeek, OpenRouter) as Hermes' session.account_usage lines carry it, and the Nous balance
+ * only when the chat actually runs on Nous (or a draft on a Nous model). A reading belongs to
+ * one chat and one model: a switch re-reads it and a stale reading is not shown.
+ */
+async function refreshBalance(model) {
   const sessionId = host.state.focusedSessionId?.get?.() || ''
-  if (Date.now() - balanceAt < READ_EVERY_MS && $balance.get().sid === sessionId) return
+  const key = `${sessionId}@${model || ''}`
+  if (Date.now() - balanceAt < READ_EVERY_MS && $balance.get().key === key) return
   const at = (balanceAt = Date.now())
   const still = () => (host.state.focusedSessionId?.get?.() || '') === sessionId
+  const set = next =>
+    $balance.set({ at: Date.now(), key, kind: null, text: null, detail: null, plan: null, sid: sessionId, model: model || '', ...next })
+  const nousFromBilling = async () => {
+    const state = await host.request('billing.state', {})
+    if (!still()) return
+    set(state?.ok && state.logged_in && state.balance_display ? { kind: 'nous', text: state.balance_display } : {})
+  }
   try {
     if (sessionId) {
       const res = await host.request('session.account_usage', { session_id: sessionId })
-      const u = res?.nous_usage
-      if (u?.available && typeof u.total_spendable_usd === 'number') {
-        const detail = [
-          money(u.subscription_remaining_usd) ? `${money(u.subscription_remaining_usd)} plan` : null,
-          money(u.topup_remaining_usd) ? `${money(u.topup_remaining_usd)} top-up` : null
-        ].filter(Boolean)
-        if (still()) $balance.set({ at: Date.now(), text: money(u.total_spendable_usd), detail: detail.join(' + ') || null, plan: u.plan_name ?? null, sid: sessionId })
-        return
+      if (!still()) return
+      if (res?.nous_route) {
+        const u = res.nous_usage
+        if (u?.available && typeof u.total_spendable_usd === 'number') {
+          const detail = [
+            money(u.subscription_remaining_usd) ? `${money(u.subscription_remaining_usd)} plan` : null,
+            money(u.topup_remaining_usd) ? `${money(u.topup_remaining_usd)} top-up` : null
+          ].filter(Boolean)
+          set({ kind: 'nous', text: money(u.total_spendable_usd), detail: detail.join(' + ') || null, plan: u.plan_name ?? null })
+          return
+        }
+        return await nousFromBilling()
       }
-    }
-    const state = await host.request('billing.state', {})
-    if (!still()) return
-    if (state?.ok && state.logged_in && state.balance_display) {
-      $balance.set({ at: Date.now(), text: state.balance_display, detail: null, plan: null, sid: sessionId })
+      // Not a Nous route: only the provider's own block counts; a Nous balance here is another account.
+      const text = balanceFromLines(res?.lines)
+      set(text ? { kind: 'provider', text } : {})
       return
     }
-    $balance.set({ at: Date.now(), text: null, detail: null, plan: null, sid: sessionId })
+    // A draft has no session route yet: the Nous balance belongs on a Nous draft only.
+    const opts = $options.get()
+    const row = opts.sid === sessionId ? currentProviderRow(opts.providers ?? [], model, opts.provider ?? null) : null
+    if (isNousRow(row)) return await nousFromBilling()
+    set({})
   } catch {
-    // No Nous account, or Hermes is offline: no balance line, and the next hover tries again.
+    // No credential, or Hermes is offline: no balance line, and the next hover tries again.
     if (balanceAt === at) balanceAt = 0
-    if (still()) $balance.set({ at: 0, text: null, detail: null, plan: null, sid: sessionId })
+    if (still()) $balance.set({ at: 0, key: '', kind: null, text: null, detail: null, plan: null, sid: sessionId, model: '' })
   }
 }
 
@@ -2749,24 +2790,27 @@ function UsageGauges({ row, model }) {
 /**
  * What hovering the composer button shows: the chat's model at a glance (what you pay, cost per
  * task, the plain-terms sentence and value verdict, a meter per area), then your plan's usage
- * used and your Nous balance. Clicking opens the full explainer.
+ * used and the active provider's balance (the Nous balance only on a Nous route). Clicking opens
+ * the full explainer.
  */
 function QuickLook() {
-  const model = useValue(host.state.model)
+  const hostModel = useValue(host.state.model)
   const sid = useValue(host.state.focusedSessionId) || ''
   const opts = useValue($options)
   const read = useValue($balance)
-  // Readings taken for another chat are not shown while this chat's are on their way.
-  const balance = read.sid === sid ? read : {}
+  // The chat's own picker read names its model: host.state.model can lag a switch in this chat.
+  const model = chatModel(opts, sid, hostModel)
+  // Readings taken for another chat, or the model this chat has since left, are not shown.
+  const balance = read.sid === sid && read.model === model ? read : {}
   useValue($data)
   useEffect(() => {
     void refreshOptions()
-    void refreshBalance()
+    void refreshBalance(model)
   }, [model, sid])
   const entry = lookup(model)
   const standings = entry ? AREAS.map(a => areaStanding(entry, a)).filter(Boolean) : []
   const rank = entry ? rankOf(entry) : null
-  const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null) : null
+  const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider ?? null : null) : null
   const live = livePrice(row, model)
   const cs = costStanding(entry)
   const line = (children, style, key) => jsx('div', { style, children }, key)
@@ -2834,7 +2878,10 @@ function QuickLook() {
       balance.text
         ? jsxs('div', {
             style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
-            children: [label('Nous balance'), line(`${balance.text}${balance.detail ? ` (${balance.detail})` : ''}`, { fontSize: 12, fontWeight: 600, fontVariantNumeric: 'tabular-nums' })]
+            children: [
+              label(balance.kind === 'nous' ? 'Nous balance' : `${row?.name ?? 'Provider'} balance`),
+              line(`${balance.text}${balance.detail ? ` (${balance.detail})` : ''}`, { fontSize: 12, fontWeight: 600, fontVariantNumeric: 'tabular-nums' })
+            ]
           })
         : null,
       line('Click to compare and switch models', { fontSize: 10.5, opacity: 0.65, marginTop: 4 }, 'f')
@@ -2848,9 +2895,10 @@ function QuickLook() {
  * While the button is on screen the model list is re-read at most once a minute, and on a model switch.
  */
 function UsageIcon() {
-  const model = useValue(host.state.model)
+  const hostModel = useValue(host.state.model)
   const sid = useValue(host.state.focusedSessionId) || ''
   const opts = useValue($options)
+  const model = chatModel(opts, sid, hostModel)
   useEffect(() => {
     void refreshOptions()
     const tick = () => {
@@ -2863,7 +2911,7 @@ function UsageIcon() {
       document.removeEventListener('visibilitychange', tick)
     }
   }, [model, sid])
-  const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider : null) : null
+  const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider ?? null : null) : null
   const used = tightestUsed(row)
   const icon = jsx(Codicon, { name: 'graph', size: 16 })
   if (used === null) return icon
@@ -2895,7 +2943,7 @@ function ComposerExplainButton() {
   const close = useMemo(() => () => setOpen(false), [])
   const hasDialog = Boolean(SDK.Dialog && SDK.DialogContent && SDK.DialogTitle)
   const show = () => {
-    const model = host.state.model.get()
+    const model = chatModel($options.get(), host.state.focusedSessionId?.get?.() || '', host.state.model.get())
     if (model) $pendingSelect.set({ model })
     // An older Hermes without the dialog pieces opens the page instead.
     if (hasDialog) setOpen(true)
@@ -2988,7 +3036,7 @@ export default {
           label: 'Model Explainer: Explain current model',
           keywords: ['model', 'current', 'explain'],
           run: () => {
-            const model = host.state.model.get()
+            const model = chatModel($options.get(), host.state.focusedSessionId?.get?.() || '', host.state.model.get())
             if (model) $pendingSelect.set({ model })
             host.navigate(ROUTE)
           }
