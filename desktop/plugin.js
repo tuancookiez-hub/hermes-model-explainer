@@ -311,6 +311,7 @@ const C = {
   accentSoft: `color-mix(in oklab, ${ACCENT} 14%, transparent)`,
   hover: 'var(--portal-surface-row-hover, color-mix(in oklab, var(--ui-text-primary) 6%, transparent))',
   warn: 'var(--portal-status-attention, var(--ui-yellow))',
+  bad: 'var(--portal-status-error-ink, var(--ui-red, #cf2d56))',
   card: 'var(--portal-surface-card, transparent)',
   pageBg: 'var(--portal-page-background, var(--ui-bg-editor))',
   display: 'var(--portal-font-display, inherit)'
@@ -2354,6 +2355,48 @@ function RankList({ sel, onPick }) {
   })
 }
 
+/** The "warn when balance is under" amount: the composer badge shows the balance below it. */
+function LowBalanceSetting() {
+  const warn = useValue($lowBalance)
+  const [text, setText] = useState(() => (warn > 0 ? String(warn) : ''))
+  const commit = raw => {
+    setText(raw)
+    const n = Number(raw)
+    const value = raw.trim() !== '' && Number.isFinite(n) && n > 0 ? n : 0
+    if (value !== $lowBalance.get()) {
+      $lowBalance.set(value)
+      storageSet('lowBalance', value)
+    }
+  }
+  return jsxs('label', {
+    style: { display: 'flex', alignItems: 'center', gap: 8, cursor: 'text' },
+    title: 'The composer button shows a balance badge when the chat’s provider balance falls under this amount, in that provider’s own currency (CNY, USD…). Leave empty to hide the badge.',
+    children: [
+      jsx('span', { children: 'Warn when balance is under' }),
+      jsx('input', {
+        type: 'number',
+        min: 0,
+        step: 1,
+        inputMode: 'decimal',
+        value: text,
+        placeholder: 'off',
+        'aria-label': 'Warn when balance is under',
+        style: {
+          width: 56,
+          background: 'transparent',
+          border: `1px solid ${C.stroke}`,
+          borderRadius: 6,
+          color: 'inherit',
+          font: 'inherit',
+          padding: '2px 6px',
+          fontVariantNumeric: 'tabular-nums'
+        },
+        onChange: e => commit(e.target.value)
+      })
+    ]
+  })
+}
+
 function DataBar({ compact }) {
   const info = useValue($data)
   const [auto, setAuto] = useState(() => storageGet('dataUpdates', true) !== false)
@@ -2404,7 +2447,8 @@ function DataBar({ compact }) {
           }),
           jsx('span', { children: 'Check daily when this page opens' })
         ]
-      })
+      }),
+      compact ? null : jsx(LowBalanceSetting, {})
     ]
   })
 }
@@ -2541,6 +2585,34 @@ const COMPOSER_ACTIONS_AREA = SDK.COMPOSER_AREAS?.actions ?? 'composer.actions'
 // ---------------------------------------------------------------------------
 
 const $balance = atom({ at: 0, key: '', kind: null, text: null, detail: null, sid: '', model: '' })
+/** Balance under which the composer badge warns (0 = off). Read in the provider's own currency. */
+const $lowBalance = atom(5)
+
+/** Accepted warning amount from storage or an input: a finite number >= 0, else the default. */
+function readLowBalance(raw) {
+  const n = Number(raw)
+  return raw !== '' && Number.isFinite(n) && n >= 0 ? n : 5
+}
+
+const CURRENCY_SIGN = { CNY: '¥', USD: '$', EUR: '€', GBP: '£', JPY: '¥', HKD: 'HK$', SGD: 'S$', AUD: 'A$', CAD: 'C$', KRW: '₩', INR: '₹', TWD: 'NT$' }
+
+/** { amount, symbol } from a balance figure ("CNY 36.49", "$12.30"); the first figure when several. */
+function balanceFigure(text) {
+  const first = String(text ?? '').split('·')[0].trim()
+  const m = /^(?:([A-Za-z]{3})\s+)?([^\d\s.,-]+)?\s*([\d][\d,]*(?:\.\d+)?)$/.exec(first)
+  if (!m) return null
+  const amount = Number(m[3].replace(/,/g, ''))
+  if (!Number.isFinite(amount)) return null
+  const code = m[1] ? m[1].toUpperCase() : ''
+  return { amount, symbol: m[2] || CURRENCY_SIGN[code] || (code ? `${code} ` : '') }
+}
+
+/** "¥4.2" — a badge-sized amount: whole numbers at 100+, one decimal under 100, two below 1. */
+function badgeMoney(fig) {
+  const v = fig.amount
+  const n = v >= 100 ? v.toFixed(0) : v >= 1 ? String(+v.toFixed(1)) : v.toFixed(2)
+  return `${fig.symbol}${n}`
+}
 let optionsAt = 0
 let balanceAt = 0
 const READ_EVERY_MS = 60_000
@@ -2898,11 +2970,18 @@ function UsageIcon() {
   const hostModel = useValue(host.state.model)
   const sid = useValue(host.state.focusedSessionId) || ''
   const opts = useValue($options)
+  const read = useValue($balance)
+  const warn = useValue($lowBalance)
   const model = chatModel(opts, sid, hostModel)
   useEffect(() => {
     void refreshOptions()
+    // The badge needs the balance before the card is opened; refreshBalance keeps its own
+    // chat+model throttle (a reading a minute), so calling it with the tick is cheap.
+    void refreshBalance(model)
     const tick = () => {
-      if (!document.hidden) void refreshOptions()
+      if (document.hidden) return
+      void refreshOptions()
+      void refreshBalance(model)
     }
     const t = setInterval(tick, READ_EVERY_MS)
     document.addEventListener('visibilitychange', tick)
@@ -2914,7 +2993,41 @@ function UsageIcon() {
   const row = opts.sid === sid ? currentProviderRow(opts.providers ?? [], model, opts.model === model ? opts.provider ?? null : null) : null
   const used = tightestUsed(row)
   const icon = jsx(Codicon, { name: 'graph', size: 16 })
-  if (used === null) return icon
+  if (used === null) {
+    // A pay-as-you-go provider has no plan window to ring. Its balance appears as a corner
+    // badge only once it falls under the warning amount (amber), red under a third of it.
+    const fig = read.sid === sid && read.model === model && read.text ? balanceFigure(read.text) : null
+    const level = fig && warn > 0 ? (fig.amount < warn / 3 ? 'crit' : fig.amount < warn ? 'low' : null) : null
+    if (!level) return icon
+    const tone = level === 'crit' ? C.bad : C.warn
+    return jsxs('span', {
+      style: { position: 'relative', display: 'inline-flex' },
+      children: [
+        icon,
+        jsx('span', {
+          role: 'status',
+          'aria-label': `${row?.name ?? 'Provider'} balance ${level === 'crit' ? 'very low' : 'low'}: ${read.text}`,
+          style: {
+            position: 'absolute',
+            top: -5,
+            right: -9,
+            padding: '1px 4px',
+            borderRadius: 999,
+            fontSize: 8.5,
+            fontWeight: 700,
+            lineHeight: '11px',
+            fontVariantNumeric: 'tabular-nums',
+            whiteSpace: 'nowrap',
+            pointerEvents: 'none',
+            color: tone,
+            background: `color-mix(in oklab, ${tone} 20%, ${C.pageBg})`,
+            border: `1px solid color-mix(in oklab, ${tone} 55%, transparent)`
+          },
+          children: badgeMoney(fig)
+        })
+      ]
+    })
+  }
   const r = 11
   const len = 2 * Math.PI * r
   const tone = usageTone(used)
@@ -3014,6 +3127,7 @@ export default {
     $rankGroup.set(storageGet('rankGroup', false) === true)
     $rankCollapsed.set(list(storageGet('rankCollapsed', [])))
     $rankSort.set(storageGet('rankSort', 'score') === 'cost' ? 'cost' : 'score')
+    $lowBalance.set(readLowBalance(storageGet('lowBalance', 5)))
     restoreData()
     ctx.onDispose(() => {
       pluginCtx = null
