@@ -181,3 +181,7 @@ Requires Hermes ≥ 0.23.0.
 MIT. Data from models.dev is MIT (sst/models.dev). Hermes Index figures are
 quoted with attribution to Nous Research. Epoch Capabilities Index figures are CC BY 4.0,
 Epoch AI, ‘Capabilities & benchmarking’, published online at epoch.ai.
+
+## Support
+
+<a href="https://ko-fi.com/tuandev"><img src="https://raw.githubusercontent.com/tuancookiez-hub/.github/main/assets/kofi.png" width="640" alt="Buy me a coffee: scan the code or click to open ko-fi.com/tuandev"></a>
