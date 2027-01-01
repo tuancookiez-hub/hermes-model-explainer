@@ -1,5 +1,11 @@
 # Model Explainer for Hermes Desktop
 
+[![MIT license](https://img.shields.io/github/license/tuancookiez-hub/hermes-model-explainer)](LICENSE)
+[![JavaScript](https://img.shields.io/github/languages/top/tuancookiez-hub/hermes-model-explainer)](https://github.com/tuancookiez-hub/hermes-model-explainer/search?l=javascript)
+[![Hermes plugin](https://img.shields.io/badge/Hermes-plugin-5865F2)](https://hermesagent.com)
+[![data check](https://img.shields.io/github/actions/workflow/status/tuancookiez-hub/hermes-model-explainer/data-check.yml?branch=main&label=data%20check)](https://github.com/tuancookiez-hub/hermes-model-explainer/actions/workflows/data-check.yml)
+[![last commit](https://img.shields.io/github/last-commit/tuancookiez-hub/hermes-model-explainer/main)](https://github.com/tuancookiez-hub/hermes-model-explainer/commits/main)
+
 ![Model Explainer](docs/banner.png)
 
 A **Models** page for Hermes Desktop built around your real model picker. The left
